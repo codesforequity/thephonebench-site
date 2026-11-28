@@ -383,12 +383,11 @@
     <p class="sub">A physical card that puts you back in control of your time. Tap it, and your apps go quiet.</p>
 
 
-      <!-- EMAIL CAPTURE — front-end only for now.
-           TO GO LIVE: point this form at a real endpoint (Formspree, Buttondown,
-           ConvertKit, or your own POST route). Either set action/method on the
-           form and remove the fake-submit handler in the script at the bottom
-           of this file, or replace the handler's body with a fetch() to the
-           endpoint. The thank-you state (#capture-done) is already built. -->
+      <!-- EMAIL CAPTURE: a real insert into the Benched Supabase
+           project's waitlist table (anon key, INSERT-only RLS). The
+           thank-you state (#capture-done) shows only on a confirmed
+           insert. Endpoint config lives in the handler at the bottom
+           of this file (WAITLIST_URL / WAITLIST_ANON_KEY). -->
       <form class="capture" id="waitlist" novalidate>
         <input type="email" id="waitlist-email" name="email" placeholder="you@example.com"
                autocomplete="email" aria-label="Email address" required>
@@ -729,10 +728,16 @@
   });
   syncDots();
 
-  /* ---- Email capture: FAKE SUBMIT for v1 ----
-     Replace this handler with a real POST (see the comment on the form in
-     the markup) when the list endpoint exists. The thank-you state below is
-     the real UI either way. */
+  /* ---- Email capture: REAL insert (Benched Supabase waitlist) ----
+     POSTs the email to the waitlist table with the public anon key.
+     RLS on the table is INSERT-only for anon: the key can add an
+     email and can never read the list back. Success UI shows ONLY on
+     a confirmed insert (HTTP 201); any failure shows an honest error
+     and leaves the form usable. If the endpoint is not configured,
+     the form says so and offers the info@ mailbox instead of faking
+     a save. */
+  var WAITLIST_URL = "https://yzwvoxpypqjmkprcmktg.supabase.co/rest/v1/waitlist";
+  var WAITLIST_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6d3ZveHB5cHFqbWtwcmNta3RnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODg5MDcsImV4cCI6MjExMTQ2NDkwN30.mnZGeMP6R0GCQRonkGdTU38QxFqpiCnnVB_KssdlNjw";
   var form = document.getElementById("waitlist");
   var done = document.getElementById("capture-done");
   var note = document.getElementById("capture-note");
@@ -741,12 +746,35 @@
     var email = document.getElementById("waitlist-email").value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
       document.getElementById("waitlist-email").focus();
-      note.textContent = "That email does not look complete — check it and try again.";
+      note.textContent = "That email does not look complete. Check it and try again.";
       return;
     }
-    form.hidden = true;
-    note.hidden = true;
-    done.hidden = false;
+    if (!WAITLIST_URL || !WAITLIST_ANON_KEY){
+      note.textContent = "Signups are briefly unavailable. Email info@thephonebench.com and we will add you by hand.";
+      return;
+    }
+    var btn = form.querySelector("button");
+    btn.disabled = true;
+    btn.textContent = "Joining\u2026";
+    fetch(WAITLIST_URL, {
+      method: "POST",
+      headers: {
+        "apikey": WAITLIST_ANON_KEY,
+        "Authorization": "Bearer " + WAITLIST_ANON_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({ email: email, source: "thephonebench.com" })
+    }).then(function(resp){
+      if (resp.status !== 201){ throw new Error("waitlist insert: HTTP " + resp.status); }
+      form.hidden = true;
+      note.hidden = true;
+      done.hidden = false;
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = "Get on the list";
+      note.textContent = "That did not go through. Check your connection and try again, or email info@thephonebench.com.";
+    });
   });
 
   /* ---- Exact age counter ----
