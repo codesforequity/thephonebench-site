@@ -324,16 +324,28 @@
     position:absolute;inset:11px;border-radius:30px;overflow:hidden;
     display:flex;flex-direction:column;align-items:center;
   }
-  .scr-chaos{background:#20211F;color:#F6F5F2;padding:26px 20px}
-  .scr-mirror{background:var(--bg);color:var(--ink);padding:34px 22px;text-align:center}
-  .tap-time{font-size:15px;font-weight:600;margin-bottom:20px}
-  .tap-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;width:100%}
-  .tap-apps i{aspect-ratio:1;border-radius:26%;display:block;position:relative}
-  .tap-apps i::after{
-    content:"";position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;
-    background:#C8452C;border:2px solid #20211F;
+  .scr-chaos{
+    background:linear-gradient(160deg,#3A4257 0%,#232733 55%,#171A21 100%);
+    color:#F6F5F2;padding:20px 14px 16px;align-items:stretch;
   }
-  .tap-apps i:nth-child(3n)::after{display:none}
+  .chaos-status{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:600;padding:0 6px;margin-bottom:14px}
+  .chaos-sig{font-size:10.5px;letter-spacing:.08em;color:rgba(246,245,242,.85)}
+  .ntf-stack{display:flex;flex-direction:column;gap:8px}
+  .ntf{display:flex;gap:9px;align-items:flex-start;text-align:left;background:rgba(52,54,62,.66);border-radius:20px;padding:10px 12px}
+  .ntf-ico{flex:0 0 auto;width:30px;height:30px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+  .ntf-ico.ig{background:linear-gradient(45deg,#B03AA8,#E05A3C,#E8B34B)}
+  .ntf-ico.msg{background:#3FA84F;font-size:11px;letter-spacing:-1px}
+  .ntf-ico.mail{background:#2E6BD8}
+  .ntf-ico.xx{background:#101010}
+  .ntf-ico.chat{background:#7A5FD0}
+  .ntf-body{min-width:0;flex:1}
+  .ntf-head{font-size:10px;font-weight:700;letter-spacing:.07em;color:rgba(246,245,242,.92)}
+  .ntf-head span{float:right;font-weight:400;letter-spacing:0;text-transform:none;color:rgba(246,245,242,.55)}
+  .ntf-text{font-size:12px;line-height:1.35;color:rgba(246,245,242,.96);margin-top:1px}
+  .chaos-apps{display:flex;gap:16px;margin-top:auto;padding:12px 8px 2px}
+  .capp{position:relative;display:block}
+  .capp i{display:block;width:40px;height:40px;border-radius:11px}
+  .capp b{position:absolute;top:-6px;right:-8px;background:#D63A2A;color:#fff;font-size:11px;font-weight:700;line-height:1;border-radius:999px;padding:3px 6px}
   .c1{background:#7A5FD0}.c2{background:#3E7CB1}.c3{background:#C94F6D}.c4{background:#D9A441}
   .c5{background:#4E9B6A}.c6{background:#55534E}.c7{background:#8A4B2D}.c8{background:#2D8A8A}
   .tap-chaos-note{margin-top:auto;font-size:12.5px;color:rgba(246,245,242,.65);letter-spacing:.02em}
@@ -576,11 +588,39 @@
       </div>
       <div class="tap-phone">
         <div class="tap-screen scr-chaos">
-          <p class="tap-time">9:41</p>
-          <div class="tap-apps">
-            <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>
-            <i class="c5"></i><i class="c6"></i><i class="c7"></i><i class="c8"></i>
-            <i class="c3"></i><i class="c5"></i><i class="c1"></i><i class="c6"></i>
+          <div class="chaos-status"><span>9:41</span><span class="chaos-sig">5G&nbsp;&nbsp;▰▰▰▱</span></div>
+          <div class="ntf-stack">
+            <div class="ntf">
+              <span class="ntf-ico ig">◎</span>
+              <div class="ntf-body"><p class="ntf-head">INSTAGRAM <span>now</span></p>
+              <p class="ntf-text">sarah.m and 12 others liked your post.</p></div>
+            </div>
+            <div class="ntf">
+              <span class="ntf-ico msg">•••</span>
+              <div class="ntf-body"><p class="ntf-head">MESSAGES <span>1m ago</span></p>
+              <p class="ntf-text">Jake: did you see this?? sending the link now</p></div>
+            </div>
+            <div class="ntf">
+              <span class="ntf-ico mail">✉</span>
+              <div class="ntf-body"><p class="ntf-head">MAIL <span>4m ago</span></p>
+              <p class="ntf-text">14 new messages. Your weekly roundup is here, plus 13 more threads.</p></div>
+            </div>
+            <div class="ntf">
+              <span class="ntf-ico xx">X</span>
+              <div class="ntf-body"><p class="ntf-head">X <span>9m ago</span></p>
+              <p class="ntf-text">Trending now: everyone is talking about the thing again.</p></div>
+            </div>
+            <div class="ntf">
+              <span class="ntf-ico chat">#</span>
+              <div class="ntf-body"><p class="ntf-head">GROUP CHAT <span>12m ago</span></p>
+              <p class="ntf-text">Mia: lol. Mia: wait actually. Mia: nvm, call me.</p></div>
+            </div>
+          </div>
+          <div class="chaos-apps">
+            <span class="capp"><i class="c1"></i><b>12</b></span>
+            <span class="capp"><i class="c3"></i><b>3</b></span>
+            <span class="capp"><i class="c2"></i><b>48</b></span>
+            <span class="capp"><i class="c5"></i><b>7</b></span>
           </div>
           <p class="tap-chaos-note">144 checks a day</p>
         </div>
