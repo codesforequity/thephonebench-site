@@ -714,6 +714,7 @@
         <span>years old</span>
       </p>
       <p class="age-pivot" id="age-pivot" hidden></p>
+      <p class="age-pivot" id="age-future" hidden></p>
     </div>
   </section>
 
@@ -1076,13 +1077,15 @@
      Age in years to 11 decimal places, recomputed every animation frame so
      the last digits visibly race. All local arithmetic — no network calls.
      With reduced motion, it updates once a second instead.
-     The pivot line: at 6 hours a day, the phone takes 20 of every 80
-     years, so the years gone so far ≈ age × 20/80 = age × 0.25. */
+     The pivot lines: at 6 hours a day, the phone takes 20 of every 80
+     years, so the years gone so far ≈ age × 0.25, and the years still to
+     go ≈ (80 − age) × 0.25 of the average 80-year life. */
   var MS_YEAR = 365.2425 * 24 * 60 * 60 * 1000;
   var ageInput = document.getElementById("birthdate");
   var ageNum = document.getElementById("age-num");
   var ageHint = document.getElementById("age-hint");
   var agePivot = document.getElementById("age-pivot");
+  var ageFuture = document.getElementById("age-future");
   var birth = new Date(2000, 0, 1); /* placeholder example until a real date is entered */
   var realDate = false;
 
@@ -1094,6 +1097,14 @@
       agePivot.innerHTML = "At 6 hours a day, about <strong>" +
         (age * 0.25).toFixed(1) +
         "</strong> of those years — gone to a phone, at the average pace.";
+      var yearsLeft = 80 - age;
+      if (yearsLeft > 0){
+        ageFuture.innerHTML = "And ahead of you: about <strong>" +
+          (yearsLeft * 0.25).toFixed(1) +
+          " more years</strong> of the life you have left, gone to the phone at the same pace. A quarter of everything you have left.";
+      } else {
+        ageFuture.innerHTML = "You have outlived the 80-year average. Everything from here is a bonus. Do not spend a quarter of it on a phone.";
+      }
       setLivedWeeks(Math.min(WEEKS_TOTAL, Math.floor(age * WEEKS_COLS)));
     }
     syncLifeWidget(age);
@@ -1120,6 +1131,7 @@
     ageHint.textContent = "Your own number, live.";
     if (ltHint) ltHint.textContent = "Same date as the counter in The Math — one birthday drives both.";
     agePivot.hidden = false;
+    ageFuture.hidden = false;
     if (ltLive) ltLive.hidden = false;
     renderAge();
   }
