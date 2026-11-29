@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Benched: Focus — Take your time back.</title>
-<meta name="description" content="Benched is a small NFC Bench you tap to bench your apps. Tap to start, tap to end. Use it well and it pays you back — up to the full $59.">
+<meta name="description" content="Benched is a small NFC card you tap to bench your apps. Tap to start, tap to end. Now in pre-launch: an invite-only beta, launching at $49.">
 <meta property="og:title" content="Benched: Focus">
 <meta property="og:description" content="Take your time back. A physical card that puts you back in control of your time. Tap the Bench. Your apps go quiet. Your hours come back.">
 <meta property="og:type" content="website">
@@ -249,15 +249,6 @@
   .stat-card p{font-size:15.5px;color:var(--ink-2);margin-top:8px}
   .stats-note{font-size:13px;color:rgba(255,255,255,.85);margin-top:22px;max-width:46em}
 
-  /* pay-back */
-  .payback{
-    background:var(--amber-soft);border-radius:20px;padding:36px 36px 30px;
-  }
-  .payback h2{margin-bottom:10px}
-  .payback .amount{font-family:var(--serif);color:var(--amber)}
-  .payback p{font-size:17px;color:var(--ink);max-width:42em;margin-bottom:12px}
-  .payback p.small{font-size:15px;color:var(--ink-2);margin-bottom:0}
-
   /* safety strip */
   .safety{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .safety-item{border-top:3px solid var(--sage);padding-top:16px}
@@ -335,7 +326,6 @@
     h1{font-size:40px}
     .math-grid{grid-template-columns:1fr}
     .safety{grid-template-columns:1fr 1fr}
-    .payback{padding:28px 22px}
     .stat-cards{grid-template-columns:1fr}
     .stats-panel{padding:38px 20px 30px}
   }
@@ -373,12 +363,12 @@
 
   <header>
     <a class="wordmark" href="/">Benched<span>.</span></a>
-    <a class="header-cta" href="#waitlist">Join the waitlist</a>
+    <a class="header-cta" href="#waitlist">Join the beta list</a>
   </header>
 
   <!-- ============ HERO ============ -->
   <div class="hero">
-    <p class="eyebrow">Benched: Focus</p>
+    <p class="eyebrow">Pre-launch · Invite only</p>
     <h1>Take your time back.</h1>
     <p class="sub">A physical card that puts you back in control of your time. Tap it, and your apps go quiet.</p>
 
@@ -391,12 +381,12 @@
       <form class="capture" id="waitlist" novalidate>
         <input type="email" id="waitlist-email" name="email" placeholder="you@example.com"
                autocomplete="email" aria-label="Email address" required>
-        <button type="submit">Get on the list</button>
+        <button type="submit">Request an invite</button>
       </form>
       <div class="capture-done" id="capture-done" hidden>
-        <strong>You are on the list.</strong> One email when your Bench is ready. Nothing else.
+        <strong>You are on the beta list.</strong> One email when your invite is ready. Nothing else.
       </div>
-      <p class="capture-note" id="capture-note">First Benches go to the waitlist. No spam, no newsletter.</p>
+      <p class="capture-note" id="capture-note">Benched is in pre-launch. Beta invites go to this list first, and the first Benches are $49. No spam, no newsletter.</p>
 
     <figure class="hero-media">
       <img src="assets/hero-v2.webp"
@@ -559,16 +549,6 @@
         </div>
       </div>
       <p class="stats-note">*From published surveys of U.S. adults — Reviews.org, 2023 (1,000 adults, asked to read their own Screen Time report) and Pew Research Center, 2026 (9,750 adults). Willpower is the most-tried method. It is not the most reliable one.</p>
-    </div>
-  </section>
-
-  <!-- ============ PAY-BACK ============ -->
-  <section aria-labelledby="payback-h" style="border-top:none;padding-top:0">
-    <div class="payback">
-      <p class="eyebrow" style="color:var(--amber)">Pay-back</p>
-      <h2 id="payback-h">Use it well and it pays you back — up to the full <span class="amount">$59</span>.</h2>
-      <p>A qualified day is 4 or more hours kept, with no break. Every qualified day earns money back toward the price of your Bench, and the daily rate grows the longer you keep the habit. Refunds go back to your card.</p>
-      <p class="small">A steady user is fully refunded in about 90 to 120 days. The Bench keeps working either way — earned money is never taken back.</p>
     </div>
   </section>
 

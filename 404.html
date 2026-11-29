@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benched — You tapped a Bench</title>
+<meta name="description" content="You tapped a Bench. Benched is in pre-launch: an invite-only beta. Join the beta list.">
+<style>
+  :root{
+    --bg:#F6F5F2; --raised:#FFFFFF; --inset:#EEEDE8;
+    --ink:#1C1B19; --ink-2:#5E5B55; --ink-3:#918D85;
+    --sage:#5F7D6A; --sage-soft:#DCE6DF; --hairline:#DDD9D0;
+    --serif:Georgia,'Times New Roman',serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased;padding:28px 22px 48px}
+  .wrap{max-width:560px;margin:0 auto}
+  .wordmark{font-size:20px;font-weight:600;color:var(--ink);text-decoration:none}
+  .wordmark span{color:var(--sage)}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:56px}
+  h1{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1.15;margin-top:12px}
+  p.sub{font-size:17px;color:var(--ink-2);line-height:1.55;margin-top:16px}
+  form.capture{display:flex;gap:8px;margin-top:28px}
+  form.capture input{flex:1;font-size:16px;padding:13px 14px;border:1px solid var(--hairline);
+                     border-radius:12px;background:var(--raised);color:var(--ink)}
+  form.capture button{font-size:16px;font-weight:600;padding:13px 18px;border:none;border-radius:12px;
+                      background:var(--ink);color:var(--bg);cursor:pointer;white-space:nowrap}
+  .capture-note{font-size:13px;color:var(--ink-3);margin-top:12px;line-height:1.5}
+  .capture-done{background:var(--sage-soft);border-radius:12px;padding:14px 16px;font-size:15px;margin-top:28px}
+  .steps{margin-top:40px;background:var(--raised);border-radius:20px;padding:22px}
+  .steps h2{font-size:15px;font-weight:600;margin-bottom:10px}
+  .steps p{font-size:15px;color:var(--ink-2);line-height:1.6}
+  footer{margin-top:44px;font-size:13px;color:var(--ink-3);text-align:center}
+  footer a{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="wordmark" href="/">Benched<span>.</span></a>
+
+  <p class="eyebrow">Pre-launch · Invite only</p>
+  <h1>You tapped a Bench.</h1>
+  <p class="sub">That card is a Bench. With the Benched app, one tap benches your apps;
+     another tap brings them back. If the app is on your phone, it opens on its own when you tap.</p>
+
+  <form class="capture" id="waitlist" novalidate>
+    <input type="email" id="waitlist-email" name="email" placeholder="you@example.com"
+           autocomplete="email" aria-label="Email address" required>
+    <button type="submit">Request an invite</button>
+  </form>
+  <div class="capture-done" id="capture-done" hidden>
+    <strong>You are on the beta list.</strong> One email when your invite is ready. Nothing else.
+  </div>
+  <p class="capture-note" id="capture-note">Benched is in pre-launch. Beta invites go to this list first,
+     and the first Benches are $49. No spam, no newsletter.</p>
+
+  <div class="steps">
+    <h2>Got a Bench in the mail?</h2>
+    <p>Join the beta list with the email you want your invite sent to. When your invite lands,
+       install the app, tap this same card to your phone, and it claims itself.</p>
+  </div>
+
+  <footer><a href="/">thephonebench.com</a></footer>
+</div>
+
+<script>
+  /* Same real insert as the home page: Benched Supabase waitlist
+     table, public anon key, INSERT-only RLS. */
+  var WAITLIST_URL = "https://yzwvoxpypqjmkprcmktg.supabase.co/rest/v1/waitlist";
+  var WAITLIST_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6d3ZveHB5cHFqbWtwcmNta3RnIiwicm9sZSI6ImFub20iLCJpYXQiOjE3OTU4ODg5MDcsImV4cCI6MjExMTQ2NDkwN30.mnZGeMP6R0GCQRonkGdTU38QxFqpiCnnVB_KssdlNjw";
+  var form = document.getElementById("waitlist");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = document.getElementById("waitlist-email").value.trim();
+    if (!email || email.indexOf("@") < 1) {
+      document.getElementById("waitlist-email").focus();
+      return;
+    }
+    fetch(WAITLIST_URL, {
+      method: "POST",
+      headers: {
+        "apikey": WAITLIST_ANON_KEY,
+        "Authorization": "Bearer " + WAITLIST_ANON_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({ email: email })
+    }).then(function (r) {
+      if (r.ok || r.status === 409) {
+        form.hidden = true;
+        document.getElementById("capture-note").hidden = true;
+        document.getElementById("capture-done").hidden = false;
+      }
+    }).catch(function () { /* leave the form up; nothing fake shown */ });
+  });
+</script>
+</body>
+</html>
