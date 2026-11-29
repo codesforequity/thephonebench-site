@@ -1,0 +1,11 @@
+{
+    "applinks": {
+        "apps": [],
+        "details": [
+            {
+                "appID": "J65ZK4DDSG.com.mitchelltrulli.benched",
+                "paths": [ "/b/*" ]
+            }
+        ]
+    }
+}
