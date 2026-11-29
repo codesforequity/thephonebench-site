@@ -190,6 +190,55 @@
   .step p{font-size:15.5px;color:var(--ink-2)}
   .how-media{margin:0 0 28px}
   .how-media video{width:100%;height:auto;display:block;border-radius:20px;background:var(--inset)}
+  /* phone-taps-the-card animation (replaces the Keeper video, Nov 29) */
+  .hw-stage{position:relative;border-radius:20px;background:var(--inset);overflow:hidden;aspect-ratio:21/10}
+  .hw-floor{position:absolute;left:0;right:0;bottom:18%;height:1px;background:var(--line)}
+  .hw-card{
+    position:absolute;left:16%;bottom:18%;width:196px;height:124px;border-radius:12px;
+    background:linear-gradient(150deg,#26261F,#131311 70%);transform:rotate(-5deg);
+    box-shadow:0 18px 34px rgba(28,27,25,.35);
+    display:flex;align-items:flex-end;padding:14px 16px;
+  }
+  .hw-card span{color:#F6F5F2;font-size:15px;font-weight:700;letter-spacing:.04em}
+  .hw-card i{position:absolute;top:14px;right:16px;width:26px;height:18px;border:1.5px solid rgba(246,245,242,.5);border-radius:4px}
+  .hw-phone{
+    position:absolute;left:52%;bottom:36%;width:104px;height:214px;border-radius:24px;
+    background:#101010;padding:6px;box-shadow:0 22px 44px rgba(28,27,25,.35);
+    transform:rotate(14deg);animation:hw-tap 7s ease-in-out infinite;
+  }
+  .hw-scr{position:relative;width:100%;height:100%;border-radius:19px;overflow:hidden}
+  .hw-chaos{position:absolute;inset:0;background:linear-gradient(165deg,#3A4257,#171A21);padding:12px 8px;animation:hw-chaos 7s linear infinite}
+  .hw-ntf{height:20px;border-radius:7px;background:rgba(246,245,242,.28);margin-bottom:6px}
+  .hw-ntf.w{width:82%}.hw-ntf.x{width:64%}
+  .hw-calm{position:absolute;inset:0;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;opacity:0;animation:hw-calm 7s linear infinite;padding:10px}
+  .hw-calm b{font-family:var(--serif);font-weight:400;font-size:15.5px;text-align:center;line-height:1.25}
+  .hw-calm span{font-size:9.5px;color:var(--ink-2)}
+  .hw-calm em{font-style:normal;margin-top:6px;background:var(--ink);color:#F6F5F2;font-size:9.5px;font-weight:600;border-radius:999px;padding:5px 11px}
+  .hw-ripple{
+    position:absolute;left:34%;bottom:30%;width:64px;height:64px;margin-left:-32px;border-radius:50%;
+    border:2px solid var(--sage);opacity:0;animation:hw-ripple 7s ease-out infinite;pointer-events:none;
+  }
+  @keyframes hw-tap{
+    0%,18%{transform:rotate(14deg) translate(0,0)}
+    34%,52%{transform:rotate(4deg) translate(-215px,92px)}
+    70%,100%{transform:rotate(14deg) translate(0,0)}
+  }
+  @keyframes hw-chaos{0%,36%{opacity:1}44%,88%{opacity:0}96%,100%{opacity:1}}
+  @keyframes hw-calm{0%,36%{opacity:0}44%,88%{opacity:1}96%,100%{opacity:0}}
+  @keyframes hw-ripple{0%,33%{opacity:0;transform:scale(.35)}38%{opacity:.85}52%,100%{opacity:0;transform:scale(1.6)}}
+  @media (max-width:640px){
+    .hw-card{width:132px;height:84px;left:9%}
+    .hw-phone{width:76px;height:158px;left:58%}
+    @keyframes hw-tap{
+      0%,18%{transform:rotate(14deg) translate(0,0)}
+      34%,52%{transform:rotate(4deg) translate(-84px,64px)}
+      70%,100%{transform:rotate(14deg) translate(0,0)}
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hw-phone,.hw-chaos,.hw-calm,.hw-ripple{animation:none}
+    .hw-chaos{opacity:0}.hw-calm{opacity:1}.hw-ripple{display:none}
+  }
   .how-note{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink-2);max-width:38em}
   .slider-ui{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 34px}
   .slider-btn{
@@ -544,7 +593,19 @@
 
   <section style="border-top:none;padding-top:24px">
     <figure class="how-media">
-      <video src="assets/keeper-fridge-bench.mp4" poster="assets/keeper-fridge-bench-poster.jpg" autoplay muted loop playsinline></video>
+      <div class="hw-stage" role="img" aria-label="Animation: a phone is tapped against the matte black Bench card, and its screen goes calm: You're Benched.">
+        <div class="hw-floor"></div>
+        <div class="hw-card"><i></i><span>The Bench</span></div>
+        <div class="hw-ripple"></div>
+        <div class="hw-phone">
+          <div class="hw-scr">
+            <div class="hw-chaos">
+              <div class="hw-ntf"></div><div class="hw-ntf w"></div><div class="hw-ntf"></div><div class="hw-ntf x"></div><div class="hw-ntf w"></div><div class="hw-ntf"></div>
+            </div>
+            <div class="hw-calm"><b>You&rsquo;re Benched</b><span>0h 09m 41s</span><span>Everything is benched</span><em>Stay Benched</em></div>
+          </div>
+        </div>
+      </div>
     </figure>
     <div class="hiw-grid">
       <div class="step">
