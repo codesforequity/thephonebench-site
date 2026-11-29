@@ -377,6 +377,9 @@
     .scr-chaos{opacity:0}.scr-mirror{opacity:1}.tap-ripple{display:none}
   }
 
+
+  .wide-shot{margin:0 0 8px}
+  .wide-shot img{width:100%;height:auto;display:block;border-radius:28px}
   /* ---------- moments — Brick-style cards: photo, frosted mode pill,
      sage check badge, caption below ---------- */
   .moments-head{text-align:center;max-width:640px;margin:0 auto 36px}
@@ -466,6 +469,28 @@
     .hiw-grid,.ways-out{grid-template-columns:1fr}
     .hiw-modes{grid-template-columns:1fr}
   }
+
+
+  /* ---------- footer section ---------- */
+  .footer-top{
+    display:flex;flex-wrap:wrap;gap:36px 64px;justify-content:space-between;
+    padding-bottom:36px;
+  }
+  .footer-brand-block{max-width:300px}
+  .footer-tag{font-size:15px;color:var(--ink-2);margin-top:12px;line-height:1.5}
+  .footer-cols{display:flex;flex-wrap:wrap;gap:28px 72px}
+  .footer-col{display:flex;flex-direction:column;gap:11px}
+  .footer-col h4{
+    font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-3);margin-bottom:3px;
+  }
+  .footer-col a{font-size:15px;color:var(--ink-2);text-decoration:none}
+  .footer-col a:hover{color:var(--sage);text-decoration:underline}
+  .footer-bottom{
+    border-top:1px solid var(--line);padding-top:22px;
+    display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;
+  }
+  .footer-bottom p{font-size:13.5px;color:var(--ink-3)}
 
   /* ---------- responsive ---------- */
   @media (max-width:860px){
@@ -570,6 +595,11 @@
       <p class="tap-caption">Tap to start. Tap to end.</p>
     </div>
   </div>
+
+
+  <figure class="wide-shot">
+    <img src="assets/bench-wide.webp" alt="The matte black Bench card beside an iPhone mid-session, its screen showing You're Benched and the session timer" loading="lazy" decoding="async">
+  </figure>
 
   <!-- ============ THE MATH ============ -->
   <section aria-labelledby="math-h">
@@ -800,12 +830,36 @@
 
   <!-- ============ FOOTER ============ -->
   <footer>
-    <div class="footer-grid">
-      <p class="footer-brand">Benched: Focus</p>
-      <p><a href="https://thephonebench.com">thephonebench.com</a></p>
-      <p><a href="mailto:info@thephonebench.com">info@thephonebench.com</a></p>
+    <div class="footer-top">
+      <div class="footer-brand-block">
+        <a class="wordmark" href="/">Benched<span>.</span></a>
+        <p class="footer-tag">Make your smartphone dumb when you need it to be.</p>
+        <span class="soon">Pre-launch · Invite only</span>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="/how-it-works.html">How it works</a>
+          <a href="/#faq">FAQs</a>
+          <a href="/#waitlist">Join the beta list</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="/#our-story">Our story</a>
+          <a href="https://www.instagram.com/thephonebench">Instagram</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="mailto:support@thephonebench.com">support@thephonebench.com</a>
+          <a href="mailto:replacements@thephonebench.com">Replacements</a>
+          <a href="mailto:info@thephonebench.com">info@thephonebench.com</a>
+        </div>
+      </div>
     </div>
-    <span class="soon">Coming soon to TestFlight</span>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Benched: Focus</p>
+      <p>thephonebench.com</p>
+    </div>
   </footer>
 
 </div>
