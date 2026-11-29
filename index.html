@@ -467,6 +467,8 @@
   }
   .tap-caption{font-size:14px;color:var(--ink-2);margin-top:26px;letter-spacing:.01em}
   .scr-chaos{animation:tk-chaos 6s linear infinite}
+  .scr-photo{position:absolute;inset:0;border-radius:44px;overflow:hidden;z-index:3;animation:tk-chaos 6s linear infinite}
+  .scr-photo img{width:100%;height:100%;object-fit:cover;display:block}
   .scr-mirror{animation:tk-mirror 6s linear infinite}
   @keyframes tk-phone{
     0%,20%{transform:translateY(0)} 28%,36%{transform:translateY(-20px)}
@@ -487,7 +489,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     .tap-card,.tap-phone,.tap-ripple,.scr-chaos,.scr-mirror{animation:none}
-    .scr-chaos{opacity:0}.scr-mirror{opacity:1}.tap-ripple{display:none}
+    .scr-chaos{opacity:0}.scr-photo{opacity:0}.scr-mirror{opacity:1}.tap-ripple{display:none}
   }
 
 
@@ -688,8 +690,8 @@
         <span class="tap-card-url">thephonebench.com</span>
       </div>
       <div class="tap-phone">
-        <div class="tap-screen scr-chaos">
-          <img class="lock-img" src="assets/lockscreen-before.webp" alt="A phone lock screen crowded with notifications: Instagram, Messages, Mail, X" width="1000" height="2000">
+        <div class="scr-photo">
+          <img src="assets/iphone-before.webp" alt="An iPhone whose lock screen is crowded with notifications: Instagram, Messages, Mail, X" width="1280" height="2000">
         </div>
         <div class="tap-screen scr-mirror">
           <p class="mini-name">Benched</p>
