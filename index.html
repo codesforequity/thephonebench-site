@@ -215,6 +215,15 @@
   .step p{font-size:15.5px;color:var(--ink-2)}
   .how-media{margin:0 0 28px}
   .how-media video{width:100%;height:auto;display:block;border-radius:20px;background:var(--inset)}
+  /* phone-taps-the-card animation (replaces the Keeper video, Nov 29) */
+  .hw-stage{position:relative;border-radius:20px;background:var(--inset);overflow:hidden;aspect-ratio:21/10}
+  .hw-floor{position:absolute;left:0;right:0;bottom:18%;height:1px;background:var(--line)}
+  .hw-card{
+    position:absolute;left:16%;bottom:18%;width:196px;height:124px;border-radius:12px;
+    background:linear-gradient(150deg,#26261F,#131311 70%);transform:rotate(-5deg);
+    box-shadow:0 18px 34px rgba(28,27,25,.35);
+    display:flex;align-items:flex-end;padding:14px 16px;
+  }
   .how-note{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink-2);max-width:38em}
   .slider-ui{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 34px}
   .slider-btn{
@@ -760,8 +769,8 @@
         <span class="age-num" id="age-num">0.00000000000</span>
         <span>years old</span>
       </p>
-      <p class="age-pivot" id="age-pivot" hidden></p>
-      <p class="age-pivot" id="age-future" hidden></p>
+      <p class="age-pivot" id="age-pivot"></p>
+      <p class="age-pivot" id="age-future"></p>
     </div>
   </section>
 
@@ -772,11 +781,19 @@
     <p class="section-lede">The Bench is a matte black card, the size of a credit card, that lives where your phone should not — the fridge, the desk, the front door. The app does the blocking. The Bench makes it physical.</p>
 
     <figure class="how-media">
-      <video id="tap-video" controls loop playsinline preload="none"
-             poster="assets/keeper-fridge-bench-poster.jpg"
-             aria-label="The Keeper walks to the fridge Bench and taps it">
-        <source src="assets/keeper-fridge-bench.mp4" type="video/mp4">
-      </video>
+      <div class="hw-stage" role="img" aria-label="Animation: a phone is tapped against the matte black Bench card, and its screen goes calm: You're Benched.">
+        <div class="hw-floor"></div>
+        <div class="hw-card"><i></i><span>The Bench</span></div>
+        <div class="hw-ripple"></div>
+        <div class="hw-phone">
+          <div class="hw-scr">
+            <div class="hw-chaos">
+              <div class="hw-ntf"></div><div class="hw-ntf w"></div><div class="hw-ntf"></div><div class="hw-ntf x"></div><div class="hw-ntf w"></div><div class="hw-ntf"></div>
+            </div>
+            <div class="hw-calm"><b>You&rsquo;re Benched</b><span>0h 09m 41s</span><span>Everything is benched</span><em>Stay Benched</em></div>
+          </div>
+        </div>
+      </div>
     </figure>
 
     <div class="slider-track" id="steps-track">
@@ -1140,18 +1157,18 @@
     var age = (Date.now() - birth.getTime()) / MS_YEAR;
     if (age < 0) age = 0;
     ageNum.textContent = age.toFixed(11);
+    agePivot.innerHTML = "At 6 hours a day, about <strong>" +
+      (age * 0.25).toFixed(1) +
+      "</strong> of those years — gone to a phone, at the average pace.";
+    var yearsLeft = 80 - age;
+    if (yearsLeft > 0){
+      ageFuture.innerHTML = "And ahead of you: about <strong>" +
+        (yearsLeft * 0.25).toFixed(1) +
+        " more years</strong> of the life you have left, gone to the phone at the same pace. A quarter of everything you have left.";
+    } else {
+      ageFuture.innerHTML = "You have outlived the 80-year average. Everything from here is a bonus. Do not spend a quarter of it on a phone.";
+    }
     if (realDate){
-      agePivot.innerHTML = "At 6 hours a day, about <strong>" +
-        (age * 0.25).toFixed(1) +
-        "</strong> of those years — gone to a phone, at the average pace.";
-      var yearsLeft = 80 - age;
-      if (yearsLeft > 0){
-        ageFuture.innerHTML = "And ahead of you: about <strong>" +
-          (yearsLeft * 0.25).toFixed(1) +
-          " more years</strong> of the life you have left, gone to the phone at the same pace. A quarter of everything you have left.";
-      } else {
-        ageFuture.innerHTML = "You have outlived the 80-year average. Everything from here is a bonus. Do not spend a quarter of it on a phone.";
-      }
       setLivedWeeks(Math.min(WEEKS_TOTAL, Math.floor(age * WEEKS_COLS)));
     }
     syncLifeWidget(age);
