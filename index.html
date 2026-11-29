@@ -57,6 +57,7 @@
   .header-cta:hover{background:var(--sage-soft)}
 
   /* ---------- hero ---------- */
+  html,body{overflow-x:clip}
   .hero{padding:52px 0 52px}
   .eyebrow{
     font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
@@ -323,20 +324,20 @@
      ripple, the Mirror. All type is code-set. ---------- */
   .tap-stage{
     background:var(--inset);border-radius:28px;padding:46px 24px 26px;
-    display:flex;flex-direction:column;align-items:center;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
   }
   .tap-card{
     width:196px;height:122px;border-radius:16px;background:#141311;color:#F6F5F2;
     box-shadow:0 18px 34px rgba(28,27,25,.28);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-    animation:tk-card 9s ease-in-out infinite;position:relative;z-index:2;
+    animation:tk-card 6s ease-in-out infinite;position:relative;z-index:2;
   }
   .tap-card-mark{font-family:var(--serif);font-size:23px;letter-spacing:.01em}
   .tap-card-url{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,245,242,.55)}
   .tap-phone{
     width:232px;height:472px;margin-top:34px;border-radius:40px;background:#101010;
     padding:11px;box-shadow:0 30px 60px rgba(28,27,25,.30);position:relative;
-    animation:tk-phone 9s ease-in-out infinite;
+    animation:tk-phone 6s ease-in-out infinite;
   }
   .tap-screen{
     position:absolute;inset:11px;border-radius:30px;overflow:hidden;
@@ -344,11 +345,11 @@
   }
   .scr-chaos{
     background:linear-gradient(160deg,#3A4257 0%,#232733 55%,#171A21 100%);
-    color:#F6F5F2;padding:16px 14px 12px;align-items:stretch;
+    color:#F6F5F2;padding:12px 14px 10px;align-items:stretch;
   }
   .lock-date{font-size:13px;font-weight:600;color:rgba(246,245,242,.92);text-align:center;margin-top:2px}
-  .lock-time{font-size:52px;font-weight:700;letter-spacing:-.02em;text-align:center;line-height:1.08;color:#F6F5F2;margin-bottom:13px}
-  .lock-bar{width:104px;height:4px;border-radius:2px;background:rgba(246,245,242,.85);margin:12px auto 0}
+  .lock-time{font-size:48px;font-weight:700;letter-spacing:-.02em;text-align:center;line-height:1.08;color:#F6F5F2;margin-bottom:11px}
+  .lock-bar{width:104px;height:4px;border-radius:2px;background:rgba(246,245,242,.85);margin:9px auto 0}
   .scr-mirror{background:var(--bg);color:var(--ink);padding:20px 15px 12px;align-items:stretch;text-align:left}
   .mini-name{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
   .mini-kicker{font-size:8.5px;font-weight:700;letter-spacing:.16em;color:var(--ink-3,#8A867C);text-align:center;margin-top:12px}
@@ -356,7 +357,7 @@
   .mini-sub{font-size:10.5px;color:var(--ink-2);text-align:center;margin-top:4px}
   .mini-tiles{display:flex;gap:6px;margin-top:13px}
   .mini-tile{flex:1;background:#fff;border:1px solid var(--line);border-radius:11px;padding:7px 7px 6px;text-align:center}
-  .mini-tile b{display:block;font-size:12.5px;font-weight:700}
+  .mini-tile b{display:block;font-size:11.5px;font-weight:700;white-space:nowrap}
   .mini-tile span{font-size:7px;color:var(--ink-3,#8A867C);line-height:1.25;display:block;margin-top:1px}
   .mini-btn{background:var(--sage);color:#fff;font-size:12.5px;font-weight:700;text-align:center;border-radius:11px;padding:10px 0;margin-top:11px}
   .mini-mode{font-size:8.5px;color:var(--ink-2);text-align:center;margin-top:7px}
@@ -368,21 +369,25 @@
   .mini-hours{display:flex;justify-content:space-between;font-size:6.5px;color:var(--ink-3,#8A867C);margin-top:4px}
   .mini-tabs{display:flex;justify-content:space-around;font-size:8.5px;color:var(--ink-3,#8A867C);margin-top:auto;padding-top:9px}
   .mini-tabs .on{color:var(--sage);font-weight:700}
-  .ntf-stack{display:flex;flex-direction:column;gap:7px}
-  .ntf{display:flex;gap:9px;align-items:flex-start;text-align:left;background:rgba(52,54,62,.66);border-radius:20px;padding:9px 11px}
-  .ntf-ico{flex:0 0 auto;width:30px;height:30px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+  .ntf-stack{display:flex;flex-direction:column;gap:6px}
+  .ntf{display:flex;gap:9px;align-items:flex-start;text-align:left;background:rgba(46,46,52,.72);border-radius:22px;padding:8px 11px 9px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  .ntf-ico{flex:0 0 auto;width:32px;height:32px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ntf-ico svg{width:21px;height:21px;display:block}
+  .lock-btns{display:flex;justify-content:space-between;padding:8px 14px 0}
+  .lock-btns span{width:33px;height:33px;border-radius:50%;background:rgba(20,20,24,.45);display:flex;align-items:center;justify-content:center}
+  .lock-btns svg{width:19px;height:19px;display:block}
   .ntf-ico.ig{background:linear-gradient(45deg,#B03AA8,#E05A3C,#E8B34B)}
   .ntf-ico.msg{background:#3FA84F;font-size:11px;letter-spacing:-1px}
   .ntf-ico.mail{background:#2E6BD8}
   .ntf-ico.xx{background:#101010}
   .ntf-ico.chat{background:#7A5FD0}
   .ntf-body{min-width:0;flex:1}
-  .ntf-head{font-size:10px;font-weight:700;letter-spacing:.07em;color:rgba(246,245,242,.92)}
+  .ntf-head{font-size:10.5px;font-weight:600;letter-spacing:.05em;color:rgba(246,245,242,.95)}
   .ntf-head span{float:right;font-weight:400;letter-spacing:0;text-transform:none;color:rgba(246,245,242,.55)}
-  .ntf-text{font-size:12px;line-height:1.35;color:rgba(246,245,242,.96);margin-top:1px}
+  .ntf-text{font-size:11.5px;line-height:1.3;color:rgba(246,245,242,.97);margin-top:1px}
   .c1{background:#7A5FD0}.c2{background:#3E7CB1}.c3{background:#C94F6D}.c4{background:#D9A441}
   .c5{background:#4E9B6A}.c6{background:#55534E}.c7{background:#8A4B2D}.c8{background:#2D8A8A}
-  .tap-chaos-note{margin-top:auto;font-size:12.5px;color:rgba(246,245,242,.65);letter-spacing:.02em}
+  .tap-chaos-note{margin-top:auto;font-size:12.5px;color:rgba(246,245,242,.65);letter-spacing:.02em;text-align:center}
   .tap-mirror-kicker{font-family:var(--serif);font-size:25px;line-height:1.2;margin-top:26px}
   .tap-timer{
     font-family:var(--serif);font-size:44px;line-height:1.1;letter-spacing:-.01em;
@@ -396,11 +401,11 @@
   .tap-ripple{
     position:absolute;top:-24px;left:50%;width:64px;height:64px;margin-left:-32px;
     border-radius:50%;border:2px solid var(--sage);opacity:0;pointer-events:none;
-    animation:tk-ripple 9s ease-out infinite;
+    animation:tk-ripple 6s ease-out infinite;
   }
   .tap-caption{font-size:14px;color:var(--ink-2);margin-top:26px;letter-spacing:.01em}
-  .scr-chaos{animation:tk-chaos 9s linear infinite}
-  .scr-mirror{animation:tk-mirror 9s linear infinite}
+  .scr-chaos{animation:tk-chaos 6s linear infinite}
+  .scr-mirror{animation:tk-mirror 6s linear infinite}
   @keyframes tk-phone{
     0%,20%{transform:translateY(0)} 28%,36%{transform:translateY(-20px)}
     46%,100%{transform:translateY(0)}
@@ -626,27 +631,28 @@
           <p class="lock-time">9:41</p>
           <div class="ntf-stack">
             <div class="ntf">
-              <span class="ntf-ico ig">◎</span>
+              <span class="ntf-ico ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.35" fill="#fff"/></svg></span>
               <div class="ntf-body"><p class="ntf-head">INSTAGRAM <span>now</span></p>
-              <p class="ntf-text">sarah.m and 12 others liked your post.</p></div>
+              <p class="ntf-text"><b>sarah.m</b> and <b>12 others</b> liked your post.</p></div>
             </div>
             <div class="ntf">
-              <span class="ntf-ico msg">•••</span>
-              <div class="ntf-body"><p class="ntf-head">MESSAGES <span>1m ago</span></p>
-              <p class="ntf-text">Jake: did you see this??</p></div>
+              <span class="ntf-ico msg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5.2 0-9.5 3.5-9.5 7.9 0 2.5 1.4 4.7 3.5 6-.2 1.1-.7 2.4-1.5 3.4 0 0 3-.1 5-1.4.8.2 1.6.3 2.5.3 5.2 0 9.5-3.5 9.5-7.9S17.2 3.5 12 3.5z" fill="#fff"/></svg></span>
+              <div class="ntf-body"><p class="ntf-head">JAKE THOMPSON <span>1m ago</span></p>
+              <p class="ntf-text">did you see this??</p></div>
             </div>
             <div class="ntf">
-              <span class="ntf-ico mail">✉</span>
-              <div class="ntf-body"><p class="ntf-head">MAIL <span>4m ago</span></p>
-              <p class="ntf-text">14 new messages, including your weekly roundup.</p></div>
+              <span class="ntf-ico mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="5" width="18.8" height="14" rx="2.2" fill="#fff"/><path d="M4 7l8 6.2L20 7" fill="none" stroke="#2E6BD8" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <div class="ntf-body"><p class="ntf-head">CHASE <span>4m ago</span></p>
+              <p class="ntf-text">Your statement is ready.</p></div>
             </div>
             <div class="ntf">
-              <span class="ntf-ico xx">X</span>
+              <span class="ntf-ico xx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z" fill="#fff"/></svg></span>
               <div class="ntf-body"><p class="ntf-head">X <span>9m ago</span></p>
               <p class="ntf-text">Trending: the thing everyone&rsquo;s on about.</p></div>
             </div>
           </div>
           <p class="tap-chaos-note">144 checks a day</p>
+          <div class="lock-btns"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5h6l-.7 4H9.7L9 2.5zM9.9 7.5h4.2l.9 13.5a1.5 1.5 0 0 1-1.5 1.6h-3A1.5 1.5 0 0 1 9 21.1l.9-13.6z" fill="#fff"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1L9 3.8A1.5 1.5 0 0 1 10.2 3h3.6A1.5 1.5 0 0 1 15 3.8L16.5 6h1A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8z" fill="#fff"/><circle cx="12" cy="12.2" r="3.4" fill="#3A3B40"/></svg></span></div>
           <div class="lock-bar"></div>
         </div>
         <div class="tap-screen scr-mirror">
