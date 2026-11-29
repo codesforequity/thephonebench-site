@@ -40,7 +40,7 @@
     line-height:1.55;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 
   /* ---------- header ---------- */
   header{
@@ -88,27 +88,6 @@
   }
   .capture-done strong{font-weight:700}
 
-  /* hero product shot — one static image, the card is the hero object.
-     The teaching lives ON the frame: code-set type over the dark lower
-     third (never AI-rendered text) — the delta leads, the chain supports. */
-  .hero-media{margin-top:42px;max-width:600px;position:relative;border-radius:24px;overflow:hidden;background:#101312}
-  .hero-media img{display:block;width:100%;height:auto}
-  .hero-stats{
-    position:absolute;left:0;right:0;bottom:0;
-    padding:72px 26px 24px;
-    background:linear-gradient(to bottom,rgba(13,15,14,0) 0%,rgba(13,15,14,.52) 46%,rgba(13,15,14,.88) 100%);
-    color:#F6F5F2;
-  }
-  .hero-stats .hs-before{
-    font-size:17px;font-weight:600;letter-spacing:.01em;color:rgba(246,245,242,.66);
-    text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(246,245,242,.6);
-  }
-  .hero-stats .hs-delta{
-    font-family:var(--serif);font-weight:400;letter-spacing:-.01em;
-    font-size:clamp(38px,11vw,54px);line-height:1.05;margin:2px 0 6px;
-  }
-  .hero-stats .hs-chain{font-size:13.5px;color:rgba(246,245,242,.88);letter-spacing:.02em}
-
   /* ---------- sections ---------- */
   section{padding:64px 0;border-top:1px solid var(--line)}
   h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-0.015em;margin-bottom:14px}
@@ -126,13 +105,13 @@
      Shrunk Nov 27 (Mitchell: "way too big"): the field sits in a centered
      400px column and drawWeeks renders cells shorter than wide, so the
      block stands about half its old height while the quarter still reads. */
-  .weeks{max-width:400px;margin:0 auto 10px}
+  .weeks{max-width:480px;margin:0 auto 10px}
   .weeks canvas{display:block;width:100%}
-  .weeks-caption{font-size:14.5px;color:var(--ink-2);max-width:400px;margin:0 auto;text-align:center}
+  .weeks-caption{font-size:14.5px;color:var(--ink-2);max-width:480px;margin:0 auto;text-align:center}
   .weeks-caption em{font-family:var(--serif)}
 
   /* exact age counter */
-  .agebox{background:var(--raised);border-radius:20px;padding:28px 26px;margin-top:40px}
+  .agebox{background:var(--raised);border-radius:20px;padding:28px 26px;margin-top:40px;max-width:680px}
   .agebox h3{font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:8px}
   .age-lede{font-size:15.5px;color:var(--ink-2);margin-bottom:20px;max-width:36em}
   .age-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:20px}
@@ -218,7 +197,7 @@
   .how-media{margin:0 0 28px}
   .how-media video{width:100%;height:auto;display:block;border-radius:20px;background:var(--inset)}
   .how-note{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink-2);max-width:38em}
-  .slider-ui{display:flex;align-items:center;gap:8px;margin:2px 0 34px}
+  .slider-ui{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 34px}
   .slider-btn{
     width:44px;height:44px;border-radius:50%;border:1px solid var(--line);flex:0 0 auto;
     background:var(--raised);color:var(--ink);font-size:19px;line-height:1;cursor:pointer;
@@ -320,6 +299,129 @@
   }
   .lt-see:hover{text-decoration:underline}
 
+
+  /* ---------- hero tap animation — coded, Brick-style: the card on the
+     wall, the phone below it. Loop: chaos screen, phone rises, tap,
+     ripple, the Mirror. All type is code-set. ---------- */
+  .tap-stage{
+    background:var(--inset);border-radius:28px;padding:46px 24px 26px;
+    display:flex;flex-direction:column;align-items:center;overflow:hidden;
+  }
+  .tap-card{
+    width:196px;height:122px;border-radius:16px;background:#141311;color:#F6F5F2;
+    box-shadow:0 18px 34px rgba(28,27,25,.28);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+    animation:tk-card 9s ease-in-out infinite;position:relative;z-index:2;
+  }
+  .tap-card-mark{font-family:var(--serif);font-size:23px;letter-spacing:.01em}
+  .tap-card-url{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,245,242,.55)}
+  .tap-phone{
+    width:232px;height:472px;margin-top:34px;border-radius:40px;background:#101010;
+    padding:11px;box-shadow:0 30px 60px rgba(28,27,25,.30);position:relative;
+    animation:tk-phone 9s ease-in-out infinite;
+  }
+  .tap-screen{
+    position:absolute;inset:11px;border-radius:30px;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;
+  }
+  .scr-chaos{background:#20211F;color:#F6F5F2;padding:26px 20px}
+  .scr-mirror{background:var(--bg);color:var(--ink);padding:34px 22px;text-align:center}
+  .tap-time{font-size:15px;font-weight:600;margin-bottom:20px}
+  .tap-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;width:100%}
+  .tap-apps i{aspect-ratio:1;border-radius:26%;display:block;position:relative}
+  .tap-apps i::after{
+    content:"";position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;
+    background:#C8452C;border:2px solid #20211F;
+  }
+  .tap-apps i:nth-child(3n)::after{display:none}
+  .c1{background:#7A5FD0}.c2{background:#3E7CB1}.c3{background:#C94F6D}.c4{background:#D9A441}
+  .c5{background:#4E9B6A}.c6{background:#55534E}.c7{background:#8A4B2D}.c8{background:#2D8A8A}
+  .tap-chaos-note{margin-top:auto;font-size:12.5px;color:rgba(246,245,242,.65);letter-spacing:.02em}
+  .tap-mirror-kicker{font-family:var(--serif);font-size:25px;line-height:1.2;margin-top:26px}
+  .tap-timer{
+    font-family:var(--serif);font-size:44px;line-height:1.1;letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums;margin-top:14px;
+  }
+  .tap-mirror-note{font-size:14.5px;color:var(--ink-2);margin-top:12px;max-width:11em}
+  .tap-stay{
+    margin-top:auto;background:var(--ink);color:#F6F5F2;font-size:14.5px;font-weight:600;
+    border-radius:999px;padding:12px 26px;
+  }
+  .tap-ripple{
+    position:absolute;top:-24px;left:50%;width:64px;height:64px;margin-left:-32px;
+    border-radius:50%;border:2px solid var(--sage);opacity:0;pointer-events:none;
+    animation:tk-ripple 9s ease-out infinite;
+  }
+  .tap-caption{font-size:14px;color:var(--ink-2);margin-top:26px;letter-spacing:.01em}
+  .scr-chaos{animation:tk-chaos 9s linear infinite}
+  .scr-mirror{animation:tk-mirror 9s linear infinite}
+  @keyframes tk-phone{
+    0%,20%{transform:translateY(0)} 28%,36%{transform:translateY(-20px)}
+    46%,100%{transform:translateY(0)}
+  }
+  @keyframes tk-card{
+    0%,28%{transform:scale(1)} 33%{transform:scale(.955)} 42%,100%{transform:scale(1)}
+  }
+  @keyframes tk-ripple{
+    0%,29%{opacity:0;transform:scale(.35)} 33%{opacity:.85}
+    44%,100%{opacity:0;transform:scale(1.5)}
+  }
+  @keyframes tk-chaos{
+    0%,33%{opacity:1} 39%,90%{opacity:0} 97%,100%{opacity:1}
+  }
+  @keyframes tk-mirror{
+    0%,33%{opacity:0} 39%,90%{opacity:1} 97%,100%{opacity:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .tap-card,.tap-phone,.tap-ripple,.scr-chaos,.scr-mirror{animation:none}
+    .scr-chaos{opacity:0}.scr-mirror{opacity:1}.tap-ripple{display:none}
+  }
+
+  /* ---------- moments — Brick-style cards: photo, frosted mode pill,
+     sage check badge, caption below ---------- */
+  .moments-head{text-align:center;max-width:640px;margin:0 auto 36px}
+  .moments-head .section-lede{margin:0 auto}
+  .moments-track{
+    display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:4px 4px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .moments-track::-webkit-scrollbar{display:none}
+  .moment{flex:0 0 86%;scroll-snap-align:start}
+  .moment-media{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--inset)}
+  .moment-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .moment-pill{
+    position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+    background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-radius:16px;padding:15px 30px;font-size:19px;font-weight:600;color:var(--ink);
+    box-shadow:0 10px 28px rgba(28,27,25,.18);white-space:nowrap;
+  }
+  .moment-check{
+    position:absolute;top:-10px;right:-10px;width:27px;height:27px;border-radius:50%;
+    background:var(--sage);color:#fff;font-size:15px;line-height:27px;text-align:center;font-weight:700;
+  }
+  .moment-sub{
+    position:absolute;left:0;right:0;top:calc(44% + 44px);text-align:center;
+    color:#fff;font-size:15px;font-weight:600;text-shadow:0 1px 10px rgba(20,26,22,.65);
+  }
+  .moment figcaption{font-size:16.5px;color:var(--ink);margin-top:16px;line-height:1.5;max-width:24em}
+
+  /* ---------- FAQs — Brick-style white accordion rows ---------- */
+  .faq-head{text-align:center;margin-bottom:36px}
+  .faq-head h2{font-size:42px}
+  .faq-list{display:grid;gap:14px;max-width:880px;margin:0 auto}
+  .faq{background:var(--raised);border-radius:22px;padding:24px 28px}
+  .faq summary{
+    font-size:18.5px;font-weight:700;color:var(--ink);cursor:pointer;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:18px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:"\2304";color:var(--sage);font-size:22px;line-height:1;flex:0 0 auto;
+    transition:transform 200ms ease;padding-bottom:6px;
+  }
+  .faq[open ] summary::after{transform:rotate(180deg);padding-bottom:0;padding-top:6px}
+  .faq p{font-size:16px;color:var(--ink-2);margin-top:14px;line-height:1.6;max-width:44em}
+
   /* ---------- responsive ---------- */
   @media (max-width:860px){
     .hero{padding:40px 0 44px}
@@ -331,6 +433,9 @@
   }
   @media (min-width:861px){
     .slide{flex-basis:31.8%}
+    .moment{flex-basis:31.8%}
+    .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:54px;align-items:center;padding-top:64px}
+    .hero .sub{font-size:21px}
   }
   @media (max-width:480px){
     .safety{grid-template-columns:1fr}
@@ -368,6 +473,7 @@
 
   <!-- ============ HERO ============ -->
   <div class="hero">
+   <div class="hero-copy">
     <p class="eyebrow">Pre-launch · Invite only</p>
     <h1>Take your time back.</h1>
     <p class="sub">A physical card that puts you back in control of your time. Tap it, and your apps go quiet.</p>
@@ -387,20 +493,33 @@
         <strong>You are on the beta list.</strong> One email when your invite is ready. Nothing else.
       </div>
       <p class="capture-note" id="capture-note">Benched is in pre-launch. Beta invites go to this list first, and the first Benches are $49. No spam, no newsletter.</p>
+   </div>
 
-    <figure class="hero-media">
-      <img src="assets/hero-v2.webp"
-           srcset="assets/hero-v2-sm.webp 520w, assets/hero-v2.webp 1000w"
-           sizes="(max-width: 640px) 92vw, 600px"
-           width="1000" height="1250"
-           alt="The matte black Bench card, large and floating, above a dimmed iPhone whose screen has gone quiet"
-           fetchpriority="high" decoding="async">
-      <figcaption class="hero-stats">
-        <p class="hs-before">6 hours a day</p>
-        <p class="hs-delta">3 hours back.</p>
-        <p class="hs-chain">91 days a year &middot; 20 years of a life</p>
-      </figcaption>
-    </figure>
+    <div class="tap-stage" aria-hidden="true">
+      <div class="tap-card">
+        <span class="tap-card-mark">The Bench</span>
+        <span class="tap-card-url">thephonebench.com</span>
+      </div>
+      <div class="tap-phone">
+        <div class="tap-screen scr-chaos">
+          <p class="tap-time">9:41</p>
+          <div class="tap-apps">
+            <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>
+            <i class="c5"></i><i class="c6"></i><i class="c7"></i><i class="c8"></i>
+            <i class="c3"></i><i class="c5"></i><i class="c1"></i><i class="c6"></i>
+          </div>
+          <p class="tap-chaos-note">144 checks a day</p>
+        </div>
+        <div class="tap-screen scr-mirror">
+          <p class="tap-mirror-kicker">You&rsquo;re Benched</p>
+          <p class="tap-timer" id="tap-timer">0:00:00</p>
+          <p class="tap-mirror-note">Dinner first. The feed can wait.</p>
+          <span class="tap-stay">Stay Benched</span>
+        </div>
+        <span class="tap-ripple"></span>
+      </div>
+      <p class="tap-caption">Tap to start. Tap to end.</p>
+    </div>
   </div>
 
   <!-- ============ THE MATH ============ -->
@@ -411,7 +530,7 @@
 
     <div class="math-grid">
       <div class="math-cell">
-        <div class="math-num">6 hours</div>
+        <div class="math-num clay">6 hours</div>
         <p class="math-label">of screen time a day, on average</p>
       </div>
       <div class="math-cell">
@@ -529,6 +648,41 @@
     <p class="how-note">Schedules arm and lift themselves, and Remote Activation starts a session from anywhere. Ending one always takes the walk.</p>
   </section>
 
+
+  <!-- ============ MOMENTS ============ -->
+  <section aria-labelledby="moments-h">
+    <div class="moments-head">
+      <h2 id="moments-h">Get more out of every moment.</h2>
+      <p class="section-lede">One card, and a mode for each part of the day.</p>
+    </div>
+    <div class="moments-track">
+      <figure class="moment">
+        <div class="moment-media">
+          <img src="assets/step2-benched.webp" alt="A phone sitting quiet on a desk, its screen showing the Benched Mirror" loading="lazy" decoding="async">
+          <span class="moment-pill">Deep work<span class="moment-check">&#10003;</span></span>
+          <span class="moment-sub">Benching everything</span>
+        </div>
+        <figcaption>Protect your most productive hours. Everything goes quiet until you tap back in, so the work gets your whole head.</figcaption>
+      </figure>
+      <figure class="moment">
+        <div class="moment-media">
+          <img src="assets/step1-tap.webp" alt="A hand holding a phone up to the Bench card on a fridge" loading="lazy" decoding="async">
+          <span class="moment-pill">Family time<span class="moment-check">&#10003;</span></span>
+          <span class="moment-sub">Benching 7 apps</span>
+        </div>
+        <figcaption>Set boundaries around the distracting apps, so dinner, homework, and the couch mean actually being together.</figcaption>
+      </figure>
+      <figure class="moment">
+        <div class="moment-media">
+          <img src="assets/step3-back.webp" alt="The Keeper resting on a couch in warm light, kept hours glowing on the shelf" loading="lazy" decoding="async">
+          <span class="moment-pill">Weekends<span class="moment-check">&#10003;</span></span>
+          <span class="moment-sub">Benching social</span>
+        </div>
+        <figcaption>Saturday stops leaking into the feed. The hours you keep come back as days you actually remember.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- ============ STATS ============ -->
   <section class="stats" aria-labelledby="stats-h">
     <div class="stats-panel">
@@ -549,6 +703,36 @@
         </div>
       </div>
       <p class="stats-note">*From published surveys of U.S. adults — Reviews.org, 2023 (1,000 adults, asked to read their own Screen Time report) and Pew Research Center, 2026 (9,750 adults). Willpower is the most-tried method. It is not the most reliable one.</p>
+    </div>
+  </section>
+
+
+  <!-- ============ FAQ ============ -->
+  <section aria-labelledby="faq-h">
+    <div class="faq-head">
+      <h2 id="faq-h">FAQs</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq">
+        <summary>How is Benched different from Screen Time?</summary>
+        <p>Screen Time limits live on the phone you are trying not to touch, and one tap on &ldquo;ignore for today&rdquo; dismisses them. The Bench is physical. Starting takes a tap, and ending takes a walk to the card. That small trip is the whole mechanism.</p>
+      </details>
+      <details class="faq">
+        <summary>Can&rsquo;t I just delete the app or find a workaround?</summary>
+        <p>Yes. Delete the app and the block is gone; there are emergency exits built in, too. Benched is not a prison. It is friction in the right place. Most people do not need a lock they cannot pick. They need the pause that makes picking it a decision.</p>
+      </details>
+      <details class="faq">
+        <summary>Is my phone compatible?</summary>
+        <p>Any iPhone with NFC running iOS 17 or later. The app is free; the Bench is the card. Android is not supported yet.</p>
+      </details>
+      <details class="faq">
+        <summary>What if I lose my Bench?</summary>
+        <p>Email replacements@thephonebench.com and a new Bench gets paired to you. Your streak and your history live in your account, not on the card, so nothing you have kept is lost.</p>
+      </details>
+      <details class="faq">
+        <summary>When can I get one?</summary>
+        <p>Benched is in pre-launch. Join the beta list at the top of this page. Invites go to the list first, and the first Benches are $49, one card, no subscription.</p>
+      </details>
     </div>
   </section>
 
@@ -624,7 +808,7 @@
     var stepX = cellW + gapX, stepY = cellH + gapY;
     for (var i = 0; i < WEEKS_TOTAL; i++){
       var r = Math.floor(i / WEEKS_COLS), c = i % WEEKS_COLS;
-      ctx.fillStyle = i >= WEEKS_TOTAL - WEEKS_PHONE ? "#A4553F" : "#E4E8E1";
+      ctx.fillStyle = i >= WEEKS_TOTAL - WEEKS_PHONE ? "#A4553F" : "#C9CDC0";
       if (i < livedWeeks) ctx.fillStyle = "#1C1B19";
       ctx.fillRect(c * stepX, r * stepY, cellW, cellH);
     }
@@ -876,6 +1060,20 @@
   ltGuard();
 
 })();
+</script>
+<script>
+  (function(){
+    var el = document.getElementById("tap-timer");
+    if (!el) return;
+    function fmt(s){
+      var m = Math.floor(s / 60), ss = Math.floor(s % 60);
+      return "0:" + (m < 10 ? "0" : "") + m + ":" + (ss < 10 ? "0" : "") + ss;
+    }
+    setInterval(function(){
+      var t = (Date.now() % 9000) / 1000;
+      el.textContent = (t > 3.5 && t < 8.4) ? fmt(t - 3.5) : "0:00:00";
+    }, 200);
+  })();
 </script>
 </body>
 </html>
