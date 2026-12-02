@@ -586,6 +586,115 @@
   }
 
 
+
+  /* ---------- How it works: animated steps (Bloom pattern) ---------- */
+  .bstep{display:grid;grid-template-columns:1fr 1.05fr;gap:34px;align-items:start}
+  .bstep-list{display:flex;flex-direction:column;gap:10px}
+  .bstep-item{
+    display:block;text-align:left;font:inherit;color:inherit;background:transparent;
+    border:1px solid transparent;border-radius:18px;padding:20px;width:100%;cursor:pointer;
+    opacity:.5;transition:opacity .35s,background .35s,border-color .35s;
+  }
+  .bstep-item.is-on{opacity:1;background:var(--raised);border-color:var(--line);box-shadow:0 10px 30px rgba(28,27,25,.06)}
+  .bstep-num{display:block;font-family:var(--serif);font-size:15px;color:var(--sage);letter-spacing:.05em}
+  .bstep-t{display:block;font-size:21px;font-weight:700;letter-spacing:-0.01em;margin:4px 0 6px}
+  .bstep-p{display:block;font-size:15.5px;color:var(--ink-2)}
+  .bstep-prog{display:block;height:3px;border-radius:99px;background:var(--inset);margin-top:16px;overflow:hidden;opacity:0;transition:opacity .3s}
+  .bstep-item.is-on .bstep-prog{opacity:1}
+  .bstep-prog i{display:block;height:100%;width:0;background:var(--sage);border-radius:99px}
+  .bstep-stage{position:relative;border-radius:22px;background:var(--inset);overflow:hidden;aspect-ratio:4/4.4;box-shadow:inset 0 0 0 1px var(--line)}
+  .bscene{position:absolute;inset:0;opacity:0;transform:scale(.985);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+  .bscene.is-on{opacity:1;transform:none}
+  .bphone{position:absolute;left:50%;top:50%;width:172px;height:352px;transform:translate(-50%,-50%);background:#101012;border-radius:30px;padding:9px;box-shadow:0 24px 50px rgba(28,27,25,.28)}
+  .bphone .bscr{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:linear-gradient(165deg,#39415A,#14161D);color:#F6F5F2}
+  .bcard{position:absolute;width:200px;height:126px;border-radius:12px;background:linear-gradient(150deg,#26261F,#141412);color:#F1EDE3;box-shadow:0 18px 36px rgba(28,27,25,.30)}
+  .bcard .bnm{position:absolute;top:14px;left:16px;font-family:var(--serif);font-size:16.5px}
+  .bcard .bdot{position:absolute;right:14px;bottom:12px;width:9px;height:9px;border-radius:50%;background:var(--sage)}
+  .bcard .burl{position:absolute;left:16px;bottom:12px;font-size:9.5px;letter-spacing:.08em;opacity:.6}
+  /* scene 1: pick */
+  .bscene-pick .bscr{background:var(--bg);color:var(--ink);padding:14px 10px;display:flex;flex-direction:column}
+  .pick-h{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+  .pick-row{display:flex;align-items:center;gap:8px;background:var(--raised);border:1px solid var(--line);border-radius:11px;padding:7px 9px;margin-bottom:6px;font-size:12.5px;font-weight:600;white-space:nowrap}
+  .pick-row .ic{width:18px;height:18px;border-radius:6px;flex:none}
+  .pick-box{margin-left:auto;width:19px;height:19px;border-radius:6px;border:1.5px solid var(--ink-3);flex:none;position:relative}
+  .pick-open{margin-left:auto;font-size:11.5px;color:var(--sage);font-weight:700;flex:none}
+  .pick-cap{margin-top:auto;padding-top:10px;font-size:11.5px;color:var(--ink-2);text-align:center}
+  .pick-row.sit{animation:pickdim 4.6s ease infinite;animation-delay:var(--d,0s)}
+  .pick-row.sit .pick-box{animation:pickbox 4.6s ease infinite;animation-delay:var(--d,0s)}
+  .pick-row.sit .pick-box::after{content:"";position:absolute;left:5.5px;top:2.5px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg);opacity:0;animation:pickchk 4.6s ease infinite;animation-delay:var(--d,0s)}
+  @keyframes pickdim{0%,8%{opacity:1}20%,80%{opacity:.42}94%,100%{opacity:1}}
+  @keyframes pickbox{0%,8%{background:transparent;border-color:var(--ink-3)}20%,80%{background:var(--sage);border-color:var(--sage)}94%,100%{background:transparent;border-color:var(--ink-3)}}
+  @keyframes pickchk{0%,10%{opacity:0}22%,80%{opacity:1}94%,100%{opacity:0}}
+  /* scene 2: tap (the phone moves, the card never does) */
+  .bscene-tap{background:linear-gradient(180deg,var(--inset) 78%,#E3E0D6 78.2%)}
+  .btap-drawer{position:absolute;left:0;right:0;bottom:0;height:9%;background:#D8D4C8;border-top:1px solid var(--line)}
+  .btap-drawer::after{content:"";position:absolute;left:50%;top:38%;transform:translateX(-50%);width:64px;height:7px;border-radius:99px;background:#B9B4A6}
+  .bscene-tap .bcard{left:50%;bottom:13.5%;transform:translateX(-50%);width:38%;height:auto;aspect-ratio:1.586}
+  .bscene-tap .bphone{width:32%;height:54%;top:auto;bottom:37.5%;transform:translateX(-50%);animation:tapmove 4.6s ease-in-out infinite}
+  @keyframes tapmove{0%,18%{transform:translate(-50%,0)}38%,54%{transform:translate(-50%,12%)}76%,100%{transform:translate(-50%,0)}}
+  .btap-n{height:15px;border-radius:6px;background:rgba(246,245,242,.28);margin:9px 8px 0}
+  .btap-n.w{width:76%}.btap-n.x{width:58%}
+  .btap-chaos{position:absolute;inset:0;padding-top:8px;animation:btapchaos 4.6s linear infinite}
+  .btap-calm{position:absolute;inset:0;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;opacity:0;animation:btapcalm 4.6s linear infinite}
+  .btap-calm b{font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.3}
+  @keyframes btapchaos{0%,38%{opacity:1}48%,88%{opacity:0}97%,100%{opacity:1}}
+  @keyframes btapcalm{0%,38%{opacity:0}48%,88%{opacity:1}97%,100%{opacity:0}}
+  .btap-ripple{position:absolute;left:50%;top:64.7%;z-index:2;width:110px;height:110px;margin:-55px 0 0 -55px;border:2px solid var(--sage);border-radius:50%;opacity:0;animation:taprip 4.6s ease-out infinite;pointer-events:none}
+  @keyframes taprip{0%,37%{opacity:0;transform:scale(.3)}45%{opacity:.85}64%,100%{opacity:0;transform:scale(1.55)}}
+  /* scene 3: stay out */
+  .bscene-stay .bscr{background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:20px 14px;text-align:center}
+  .stay-k{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+  .stay-t{font-family:var(--serif);font-size:46px;line-height:1;margin-top:10px}
+  .stay-s{font-size:12.5px;color:var(--ink-2);margin-top:7px}
+  .stay-ntf{margin-top:18px;width:100%;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center;text-align:left;animation:ntfblock 4.6s ease infinite}
+  .stay-ntf .ic{width:18px;height:18px;border-radius:5px;flex:none}
+  .stay-ntf .tag{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--clay);flex:none}
+  @keyframes ntfblock{0%{transform:translateY(-10px);opacity:0}10%,40%{transform:none;opacity:1}58%,88%{transform:translateX(10px);opacity:.35}100%{transform:translateY(-10px);opacity:0}}
+  .stay-grid{display:flex;gap:8px;margin-top:16px}
+  .stay-grid i{width:26px;height:26px;border-radius:8px;background:var(--inset);box-shadow:inset 0 0 0 1px var(--line);opacity:.55}
+  .stay-ess{margin-top:auto;display:flex;gap:10px}
+  .stay-ess span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:var(--sage-soft);color:var(--ink);border-radius:999px;padding:7px 12px}
+  .stay-ess span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage)}
+  .stay-cap{margin-top:10px;font-size:11.5px;color:var(--sage);font-weight:600}
+  @media (max-width:860px){
+    .bstep{grid-template-columns:1fr}
+    .bstep-stage{aspect-ratio:4/4.8}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bscene-tap .bphone,.btap-ripple,.btap-chaos,.btap-calm,.pick-row.sit,.pick-row.sit .pick-box,.pick-row.sit .pick-box::after,.stay-ntf{animation:none}
+    .btap-chaos{opacity:0}.btap-calm{opacity:1}.btap-ripple{display:none}
+  }
+
+  /* ---------- Before / after ---------- */
+  .ba{position:relative;max-width:430px;margin:0 auto;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(28,27,25,.18);aspect-ratio:430/540;--ba-x:50%;touch-action:none;cursor:ew-resize}
+  .ba-layer{position:absolute;inset:0;padding:26px 22px}
+  .ba-after{background:var(--bg);color:var(--ink)}
+  .ba-before{background:linear-gradient(165deg,#39415A,#101218);color:#F6F5F2;clip-path:inset(0 calc(100% - var(--ba-x)) 0 0)}
+  .ba-handle{position:absolute;top:0;bottom:0;left:var(--ba-x);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(28,27,25,.18);transform:translateX(-1px);z-index:5;pointer-events:none}
+  .ba-grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .ba-chip{position:absolute;top:14px;z-index:4;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(28,27,25,.55);color:#F6F5F2}
+  .ba-chip.before{left:14px}
+  .ba-chip.after{right:14px;background:var(--sage)}
+  .bf-time{font-family:var(--serif);font-size:56px;line-height:1;margin-top:16px}
+  .bf-date{font-size:13.5px;opacity:.75;margin-top:4px}
+  .bf-stack{margin-top:22px;display:flex;flex-direction:column;gap:8px}
+  .bf-ntf{display:flex;align-items:center;gap:9px;background:rgba(246,245,242,.13);border-radius:13px;padding:9px 11px;font-size:12.5px}
+  .bf-ntf .ic{width:20px;height:20px;border-radius:6px;flex:none}
+  .bf-ntf b{font-weight:700}
+  .bf-ntf .bdg{margin-left:auto;background:#D64541;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;flex:none}
+  .bf-cap{position:absolute;left:22px;right:22px;bottom:20px;font-size:13px;opacity:.8}
+  .af-k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);text-align:center;margin-top:26px}
+  .af-t{font-family:var(--serif);font-size:31px;line-height:1.2;text-align:center;margin-top:12px}
+  .af-time{font-family:var(--serif);font-size:58px;line-height:1;text-align:center;margin-top:20px}
+  .af-s{font-size:13px;color:var(--ink-2);text-align:center;margin-top:6px}
+  .af-ess{display:flex;gap:10px;justify-content:center;margin-top:26px}
+  .af-ess span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;background:var(--sage-soft);border-radius:999px;padding:8px 13px}
+  .af-ess span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage)}
+  .af-grid{display:flex;gap:8px;justify-content:center;margin-top:22px}
+  .af-grid i{width:27px;height:27px;border-radius:8px;background:var(--inset);box-shadow:inset 0 0 0 1px var(--line);opacity:.5}
+  .af-cap{position:absolute;left:22px;right:22px;bottom:20px;font-size:13px;color:var(--ink-2);text-align:right}
+  .ba-range{display:block;width:min(430px,100%);margin:16px auto 0;accent-color:var(--sage)}
+
   /* ---------- footer section ---------- */
   .footer-top{
     display:flex;flex-wrap:wrap;gap:36px 64px;justify-content:space-between;
@@ -717,60 +826,107 @@
   <section aria-labelledby="how-h">
     <p class="eyebrow">How it works</p>
     <h2 id="how-h">One tap out. One tap back.</h2>
-    <p class="section-lede">A matte black card, credit-card size. It lives on the fridge, the desk, the front door. Anywhere but your pocket.</p>
+    <p class="section-lede">A matte black card, credit-card size. It lives in a desk drawer, a wallet, a nightstand drawer, or a tray by the front door. Anywhere but your pocket.</p>
 
-    <figure class="how-media">
-      <div class="hw-stage" role="img" aria-label="Animation: a phone is tapped against the matte black Bench card, and its screen goes calm: You're Benched.">
-        <div class="hw-floor"></div>
-        <div class="hw-card"><i></i><span>The Bench</span></div>
-        <div class="hw-ripple"></div>
-        <div class="hw-phone">
-          <div class="hw-scr">
-            <div class="hw-chaos">
-              <div class="hw-ntf"></div><div class="hw-ntf w"></div><div class="hw-ntf"></div><div class="hw-ntf x"></div><div class="hw-ntf w"></div><div class="hw-ntf"></div>
-            </div>
-            <div class="hw-calm"><b>You&rsquo;re Benched</b><span>0h 09m 41s</span><span>Everything is benched</span><em>Stay Benched</em></div>
-          </div>
+    <div class="bstep" id="bstep">
+      <div class="bstep-list" role="tablist" aria-label="How Benched works">
+        <button class="bstep-item is-on" type="button" data-step="0" role="tab" aria-selected="true">
+          <span class="bstep-num">Step one</span>
+          <span class="bstep-t">Pick what sits out</span>
+          <span class="bstep-p">Choose the apps that run your day: Instagram, TikTok, the news, whatever pulls you back in. Phone, messages, maps and your bank stay open.</span>
+          <span class="bstep-prog"><i></i></span>
+        </button>
+        <button class="bstep-item" type="button" data-step="1" role="tab" aria-selected="false">
+          <span class="bstep-num">Step two</span>
+          <span class="bstep-t">Tap your phone to the Bench</span>
+          <span class="bstep-p">One tap against the card starts the session. The card stays in its drawer, your wallet, or the tray by the door, so the session starts with a walk, not a button.</span>
+          <span class="bstep-prog"><i></i></span>
+        </button>
+        <button class="bstep-item" type="button" data-step="2" role="tab" aria-selected="false">
+          <span class="bstep-num">Step three</span>
+          <span class="bstep-t">They stay out until you tap again</span>
+          <span class="bstep-p">No timer to beat and no button to press. Your apps come back when you walk back to the card and tap again. That walk is the whole product.</span>
+          <span class="bstep-prog"><i></i></span>
+        </button>
+      </div>
+
+      <div class="bstep-stage" aria-hidden="true">
+        <div class="bscene bscene-pick is-on">
+          <div class="bphone"><div class="bscr">
+            <p class="pick-h">What sits out?</p>
+            <div class="pick-row sit" style="--d:0s"><span class="ic" style="background:linear-gradient(45deg,#FEDA75,#D62976,#4F5BD5)"></span>Instagram<span class="pick-box"></span></div>
+            <div class="pick-row sit" style="--d:.5s"><span class="ic" style="background:#111"></span>TikTok<span class="pick-box"></span></div>
+            <div class="pick-row sit" style="--d:1s"><span class="ic" style="background:#000"></span>X<span class="pick-box"></span></div>
+            <div class="pick-row sit" style="--d:1.5s"><span class="ic" style="background:#E62117"></span>YouTube<span class="pick-box"></span></div>
+            <div class="pick-row"><span class="ic" style="background:#5F7D6A"></span>Phone<span class="pick-open">open</span></div>
+            <div class="pick-row"><span class="ic" style="background:#3E9B4F"></span>Messages<span class="pick-open">open</span></div>
+            <p class="pick-cap">Phone and messages stay open.</p>
+          </div></div>
+        </div>
+
+        <div class="bscene bscene-tap">
+          <div class="bcard"><span class="bnm">The Bench</span><span class="burl">thephonebench.com</span><span class="bdot"></span></div>
+          <div class="bphone"><div class="bscr">
+            <div class="btap-chaos"><div class="btap-n"></div><div class="btap-n w"></div><div class="btap-n"></div><div class="btap-n x"></div><div class="btap-n w"></div></div>
+            <div class="btap-calm"><b>Your phone<br>is benched</b></div>
+          </div></div>
+          <div class="btap-ripple"></div>
+          <div class="btap-drawer"></div>
+        </div>
+
+        <div class="bscene bscene-stay">
+          <div class="bphone"><div class="bscr">
+            <p class="stay-k">Everything &middot; Benched</p>
+            <p class="stay-t">1:07</p>
+            <p class="stay-s">kept, and counting</p>
+            <div class="stay-ntf"><span class="ic" style="background:linear-gradient(45deg,#FEDA75,#D62976,#4F5BD5)"></span>Instagram wants you back<span class="tag">sits out</span></div>
+            <div class="stay-grid"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="stay-ess"><span>Phone</span><span>Messages</span></div>
+            <p class="stay-cap">calls and messages stay open</p>
+          </div></div>
         </div>
       </div>
-    </figure>
-
-    <div class="slider-track" id="steps-track">
-      <div class="step slide">
-        <img class="step-img" src="assets/step1-tap.webp" width="840" height="560" loading="lazy" decoding="async"
-             alt="A hand holding a phone up to the black Bench card on a fridge — the tap">
-        <p class="step-num">Step one</p>
-        <h3>Tap to start</h3>
-        <p>Start from anywhere. Your apps sit out behind the Mirror: your note to yourself, your streak, nothing else.</p>
-      </div>
-      <div class="step slide">
-        <img class="step-img" src="assets/step2-benched.webp" width="840" height="560" loading="lazy" decoding="async"
-             alt="A phone standing quiet on a desk, its screen showing the Mirror shield: You've been Benched, 2 hours 45 minutes, Stay Benched">
-        <p class="step-num">Step two</p>
-        <h3>Stay Benched</h3>
-        <p>Getting out early is called Unbench yourself. It is deliberately slow, and every break cracks the glass. Five cracks retire the Bench. Most days, staying is easier.</p>
-      </div>
-      <div class="step slide">
-        <img class="step-img" src="assets/step3-back.webp" width="840" height="560" loading="lazy" decoding="async"
-             alt="A hand tapping a phone to the black Bench card on a fridge in warm evening light, the home screen lit up again: everything back">
-        <p class="step-num">Step three</p>
-        <h3>Tap to end</h3>
-        <p>Sessions end at a Bench. Only at a Bench. Walk to it, tap, everything comes back. Kept time counts in hours and days. Not points.</p>
-      </div>
-    </div>
-    <div class="slider-ui">
-      <button class="slider-btn" id="steps-prev" type="button" aria-label="Previous step">&#8592;</button>
-      <div class="slider-dots" id="steps-dots">
-        <button class="dot is-on" type="button" data-i="0" aria-label="Go to step 1"></button>
-        <button class="dot" type="button" data-i="1" aria-label="Go to step 2"></button>
-        <button class="dot" type="button" data-i="2" aria-label="Go to step 3"></button>
-      </div>
-      <button class="slider-btn" id="steps-next" type="button" aria-label="Next step">&#8594;</button>
     </div>
 
-    <p class="how-note">Schedules arm and lift themselves, and Remote Activation starts a session from anywhere. Ending one always takes the walk.</p>
+    <p class="how-note">Schedules start and lift themselves. A session started in the app ends in the app. A session started at the card ends at the card.</p>
   </section>
 
+
+
+  <!-- ============ BEFORE / AFTER ============ -->
+  <section aria-labelledby="ba-h">
+    <p class="eyebrow">Before / after</p>
+    <h2 id="ba-h">Same phone. Different day.</h2>
+    <p class="section-lede">Drag the handle. On the left, the phone as it ships. On the right, the same phone an hour into a session.</p>
+
+    <div class="ba" id="ba">
+      <div class="ba-layer ba-after">
+        <p class="af-k">Everything &middot; Benched 2:04 PM</p>
+        <p class="af-t">Your phone is benched</p>
+        <p class="af-time">1:07</p>
+        <p class="af-s">kept, and counting</p>
+        <div class="af-ess"><span>Phone</span><span>Messages</span></div>
+        <div class="af-grid"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="af-cap">Instagram, TikTok, X and the rest are sitting out. Calls and messages stay open.</p>
+      </div>
+      <div class="ba-layer ba-before">
+        <p class="bf-time">9:41</p>
+        <p class="bf-date">Tuesday, December 2</p>
+        <div class="bf-stack">
+          <div class="bf-ntf"><span class="ic" style="background:linear-gradient(45deg,#FEDA75,#D62976,#4F5BD5)"></span><span><b>Instagram</b> &middot; maya and 14 others liked your photo</span><span class="bdg">23</span></div>
+          <div class="bf-ntf"><span class="ic" style="background:#111"></span><span><b>TikTok</b> &middot; your video is getting views</span><span class="bdg">8</span></div>
+          <div class="bf-ntf"><span class="ic" style="background:#000"></span><span><b>X</b> &middot; 3 new mentions</span></div>
+          <div class="bf-ntf"><span class="ic" style="background:#3B6FD4"></span><span><b>Mail</b> &middot; 47 unread messages</span><span class="bdg">47</span></div>
+          <div class="bf-ntf"><span class="ic" style="background:#B8862E"></span><span><b>News</b> &middot; breaking, again</span></div>
+        </div>
+        <p class="bf-cap">144 checks a day start exactly like this.</p>
+      </div>
+      <span class="ba-chip before">Before</span>
+      <span class="ba-chip after">After</span>
+      <div class="ba-handle"><span class="ba-grip">&#8596;</span></div>
+    </div>
+    <input class="ba-range" id="ba-range" type="range" min="2" max="98" value="50" aria-label="Slide to compare the phone before and after benching">
+  </section>
 
   <!-- ============ THE RITUAL ============ -->
   <section class="stats" aria-labelledby="ritual-h">
@@ -899,36 +1055,58 @@
   "use strict";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---- How It Works slide-through: arrows + dots drive the track.
-     The track itself is natively swipeable (scroll-snap); this only syncs UI. ---- */
-  var track = document.getElementById("steps-track");
-  var dots = Array.prototype.slice.call(document.querySelectorAll("#steps-dots .dot"));
-  function slideW(){
-    var s = track.querySelector(".slide");
-    return s ? s.offsetWidth + 16 : 300;
+  /* ---- How it works: animated steps, Bloom pattern.
+     Auto-advances while the section is on screen, with a progress
+     bar on the active step. Clicking a step jumps to it. ---- */
+  var bstep = document.getElementById("bstep");
+  if (bstep) {
+    var bItems = Array.prototype.slice.call(bstep.querySelectorAll(".bstep-item"));
+    var bScenes = Array.prototype.slice.call(bstep.querySelectorAll(".bscene"));
+    var BSTEP_MS = 4600, bCur = 0, bStart = null, bInView = false;
+    function bShow(i){
+      bCur = i; bStart = null;
+      bItems.forEach(function(el, j){
+        el.classList.toggle("is-on", j === i);
+        el.setAttribute("aria-selected", j === i ? "true" : "false");
+        var bar = el.querySelector(".bstep-prog i");
+        if (bar) bar.style.width = "0%";
+      });
+      bScenes.forEach(function(el, j){ el.classList.toggle("is-on", j === i); });
+    }
+    bItems.forEach(function(el, i){ el.addEventListener("click", function(){ bShow(i); }); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(en){ bInView = en[0].isIntersecting; }, { threshold: 0.3 }).observe(bstep);
+    } else { bInView = true; }
+    function bTick(ts){
+      if (!reduceMotion && bInView && !document.hidden) {
+        if (bStart === null) bStart = ts;
+        var p = (ts - bStart) / BSTEP_MS;
+        var bar = bItems[bCur].querySelector(".bstep-prog i");
+        if (bar) bar.style.width = Math.min(100, p * 100) + "%";
+        if (p >= 1) bShow((bCur + 1) % bItems.length);
+      }
+      window.requestAnimationFrame(bTick);
+    }
+    window.requestAnimationFrame(bTick);
   }
-  function curIdx(){
-    return Math.min(2, Math.max(0, Math.round(track.scrollLeft / slideW())));
+
+  /* ---- Before / after: drag the handle, or use the slider ---- */
+  var ba = document.getElementById("ba");
+  var baRange = document.getElementById("ba-range");
+  if (ba && baRange) {
+    var baSet = function(v){ ba.style.setProperty("--ba-x", v + "%"); };
+    baRange.addEventListener("input", function(){ baSet(baRange.value); });
+    var baDrag = false;
+    var baFromEvent = function(e){
+      var r = ba.getBoundingClientRect();
+      var v = Math.max(2, Math.min(98, (e.clientX - r.left) / r.width * 100));
+      baRange.value = v; baSet(v);
+    };
+    ba.addEventListener("pointerdown", function(e){ baDrag = true; try { ba.setPointerCapture(e.pointerId); } catch (err) {} baFromEvent(e); });
+    ba.addEventListener("pointermove", function(e){ if (baDrag) baFromEvent(e); });
+    ba.addEventListener("pointerup", function(){ baDrag = false; });
+    ba.addEventListener("pointercancel", function(){ baDrag = false; });
   }
-  function goTo(i){
-    track.scrollTo({ left: i * slideW(), behavior: reduceMotion ? "auto" : "smooth" });
-  }
-  function syncDots(){
-    var i = curIdx();
-    dots.forEach(function(d, j){ d.classList.toggle("is-on", j === i); });
-  }
-  var syncQueued = false;
-  track.addEventListener("scroll", function(){
-    if (syncQueued) return;
-    syncQueued = true;
-    window.requestAnimationFrame(function(){ syncQueued = false; syncDots(); });
-  }, { passive: true });
-  document.getElementById("steps-prev").addEventListener("click", function(){ goTo(curIdx() - 1); });
-  document.getElementById("steps-next").addEventListener("click", function(){ goTo(curIdx() + 1); });
-  dots.forEach(function(d){
-    d.addEventListener("click", function(){ goTo(+d.getAttribute("data-i")); });
-  });
-  syncDots();
 
   /* ---- Email capture: REAL insert (Benched Supabase waitlist) ----
      POSTs the email to the waitlist table with the public anon key.
