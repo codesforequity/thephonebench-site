@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Benched — Get Benched.</title>
-<meta name="description" content="Tap the card. Your apps sit out. Tap again when you are back. Benched is live on the App Store. The card is invite only: every card is numbered, $49.">
+<title>Benched: Get Benched.</title>
+<meta name="description" content="Tap the card. Your apps sit out. Tap again when you are back. Benched is live on the App Store. The card is requested by email: every card is numbered, $49, once.">
 <meta property="og:title" content="Benched: Focus">
 <meta property="og:description" content="Stop letting your phone control you. The Bench is a physical card. Tap it, and your apps go quiet. Your hours come back.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thephonebench.com/">
-<meta property="og:image" content="https://thephonebench.com/assets/hero-v2.webp">
+<meta property="og:image" content="https://thephonebench.com/assets/bench-wide.webp">
+<link rel="preload" as="image" href="assets/iphone-before.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235F7D6A'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23F6F5F2'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -64,9 +65,47 @@
     color:var(--sage);margin-bottom:18px;
   }
   h1{
-    font-size:52px;line-height:1.06;font-weight:700;letter-spacing:-0.02em;
+    font-size:clamp(54px,7.2vw,84px);line-height:1.02;font-weight:700;letter-spacing:-0.02em;
     margin-bottom:20px;
   }
+  .app-link{font-size:15.5px;font-weight:600;color:var(--sage);text-decoration:none}
+  .app-link:hover{text-decoration:underline}
+
+  /* truth strip: the objection answers in one quiet line */
+  .truth-strip{
+    display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center;
+    background:var(--inset);border:1px solid var(--line);border-radius:16px;
+    padding:14px 20px;margin:6px 0 10px;
+    font-size:13.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+  }
+  .truth-strip i{font-style:normal;color:var(--sage)}
+
+  /* the tap, on film */
+  .tap-video{max-width:400px;margin:0 auto}
+  .tap-video video{width:100%;height:auto;display:block;border-radius:24px;background:var(--inset)}
+  .tap-video figcaption{font-size:14px;color:var(--ink-2);text-align:center;margin-top:14px}
+
+  /* stat refrain chips above the request form */
+  .stat-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px}
+  .stat-chips span{
+    background:var(--raised);border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px;font-size:14px;color:var(--ink-2);
+  }
+  .stat-chips b{font-family:var(--serif);font-weight:400;font-size:17px;color:var(--ink);margin-right:5px}
+  .freeform .fstep{display:flex;flex-direction:column;gap:10px}
+  .form-back{
+    background:none;border:none;font:inherit;font-size:14.5px;font-weight:600;
+    color:var(--sage);cursor:pointer;padding:8px 4px;margin-top:2px;
+  }
+  .form-back:hover{text-decoration:underline}
+
+  /* instagram band: the proof channel we actually have */
+  .ig-band{text-align:center}
+  .ig-band .ig-handle{
+    font-family:var(--serif);font-size:clamp(30px,5vw,46px);color:var(--ink);text-decoration:none;
+  }
+  .ig-band .ig-handle:hover{color:var(--sage)}
+  .ig-band p{font-size:17px;color:var(--ink-2);margin-top:10px}
   .hero .sub{font-size:20px;color:var(--ink-2);margin-bottom:34px;max-width:30em}
 
   /* email capture */
@@ -104,7 +143,7 @@
   .math-num{font-family:var(--serif);font-size:46px;line-height:1.05;font-weight:400;letter-spacing:-0.01em}
   .math-num.clay{color:var(--clay)}
   .math-label{font-size:15px;color:var(--ink-2);margin-top:8px}
-  /* life in weeks — coded canvas grid: 80 rows x 52 weeks = 4,160 squares.
+  /* life in weeks: coded canvas grid: 80 rows x 52 weeks = 4,160 squares.
      The last 1,040 (a full quarter) are clay: the phone's share. Weeks
      already lived fill in ink once a birth date is entered.
      Shrunk Nov 27 ("way too big"): the field sits in a centered
@@ -136,7 +175,7 @@
   .age-pivot{font-size:15.5px;color:var(--ink-2);margin-top:16px;max-width:38em}
   .age-pivot strong{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--clay)}
 
-  /* screen time strip — coded UI, styled after a real iOS Screen Time report.
+  /* screen time strip: coded UI, styled after a real iOS Screen Time report.
      STRICT side-by-side at every width: two compressed columns
      on mobile, never stacked. The delta sits above the pair. */
   .st-delta{
@@ -199,7 +238,7 @@
   .st-caption{font-size:15px;color:var(--ink-2);max-width:38em}
   .st-caption em{font-family:var(--serif)}
 
-  /* how it works — user-driven slide-through (Brick-style): swipe, arrows, dots. Never autoplays. */
+  /* how it works: user-driven slide-through (Brick-style): swipe, arrows, dots. Never autoplays. */
   .slider-track{
     display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
     padding:4px 4px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
@@ -298,7 +337,7 @@
   .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);transition:background 200ms ease}
   .dot.is-on::after{background:var(--sage)}
 
-  /* stats — Brick-format proof cards: big numbers, frosted over a photo */
+  /* stats: Brick-format proof cards: big numbers, frosted over a photo */
   section.stats{border-top:none;padding-top:8px}
   .stats-panel{
     background:#2E3B33;
@@ -355,7 +394,7 @@
 
   /* ---------- life-timer widget: small persistent pill, bottom-right.
      The life timer's front door. Shares ONE birth date with the Math
-     counter (setBirth) — no duplicated state. The pill fades out when
+     counter (setBirth): no duplicated state. The pill fades out when
      the waitlist form or the How It Works controls reach its corner,
      so it never covers the CTA, the email field, or the slider UI. */
   .weeks{scroll-margin-top:20px}
@@ -408,7 +447,7 @@
   @media (max-width:860px){ .lt-widget{bottom:92px} }
 
 
-  /* ---------- hero tap animation — coded, Brick-style: the card on the
+  /* ---------- hero tap animation: coded, Brick-style: the card on the
      wall, the phone below it. Loop: chaos screen, phone rises, tap,
      ripple, the Mirror. All type is code-set. ---------- */
   .tap-stage{
@@ -520,7 +559,7 @@
 
   .wide-shot{margin:0 0 8px}
   .wide-shot img{width:100%;height:auto;display:block;border-radius:28px}
-  /* ---------- moments — Brick-style cards: photo, frosted mode pill,
+  /* ---------- moments: Brick-style cards: photo, frosted mode pill,
      sage check badge, caption below ---------- */
   .moments-head{text-align:center;max-width:640px;margin:0 auto 36px}
   .moments-head .section-lede{margin:0 auto}
@@ -548,7 +587,7 @@
   }
   .moment figcaption{font-size:16.5px;color:var(--ink);margin-top:16px;line-height:1.5;max-width:24em}
 
-  /* ---------- FAQs — Brick-style white accordion rows ---------- */
+  /* ---------- FAQs: Brick-style white accordion rows ---------- */
   .faq-head{text-align:center;margin-bottom:36px}
   .faq-head h2{font-size:42px}
   .faq-list{display:grid;gap:14px;max-width:880px;margin:0 auto}
@@ -744,7 +783,7 @@
   /* ---------- responsive ---------- */
   @media (max-width:860px){
     .hero{padding:40px 0 44px}
-    h1{font-size:40px}
+    h1{font-size:46px}
     .math-grid{grid-template-columns:1fr}
     .safety{grid-template-columns:1fr 1fr}
     .stat-cards{grid-template-columns:1fr}
@@ -760,7 +799,7 @@
     .safety{grid-template-columns:1fr}
     .capture{flex-direction:column}
     .capture button{width:100%}
-    /* Screen Time pair: still side-by-side — compressed columns, shrunk
+    /* Screen Time pair: still side-by-side: compressed columns, shrunk
        bars/labels, nothing below the 12px type floor */
     .st-strip{gap:10px}
     .st-card{padding:14px 12px 12px;border-radius:18px}
@@ -800,23 +839,16 @@
     <p class="eyebrow">Now on the App Store</p>
     <h1>Get Benched.</h1>
     <p class="sub">Tap the card. Your apps sit out. Getting them back means walking to the card and tapping again. That walk is the whole product.</p>
-    <p style="margin:0 0 26px"><a href="https://apps.apple.com/us/app/id6839859469" style="display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;padding:13px 24px;border-radius:999px;text-decoration:none">Download on the App Store</a></p>
-
-
-      <!-- EMAIL CAPTURE: a real insert into the Benched Supabase
-           project's waitlist table (anon key, INSERT-only RLS). The
-           thank-you state (#capture-done) shows only on a confirmed
-           insert. Endpoint config lives in the handler at the bottom
-           of this file (WAITLIST_URL / WAITLIST_ANON_KEY). -->
+      <!-- EMAIL CAPTURE: step zero of the one request funnel. The
+           hero collects the email only, then hands off to the request
+           form below (#free-bench), which is the single list. -->
       <form class="capture" id="waitlist" novalidate>
         <input type="email" id="waitlist-email" name="email" placeholder="you@example.com"
                autocomplete="email" aria-label="Email address" required>
-        <button type="submit">Request an invite</button>
+        <button type="submit">Request a free Bench</button>
       </form>
-      <div class="capture-done" id="capture-done" hidden>
-        <strong>You are on the list.</strong> One email when your invite is ready. Nothing else.
-      </div>
-      <p class="capture-note" id="capture-note">The app is live. The card is still invite only, and invites go to this list first. Every card is numbered. $49, once. No subscription.</p>
+      <p class="capture-note" id="capture-note">The only way to get a card is to request one by email. Every card is numbered. $49, once. No subscription.</p>
+      <p style="margin:18px 0 0"><a class="app-link" href="https://apps.apple.com/us/app/id6839859469">Or start with the free app: Download on the App Store</a></p>
    </div>
 
     <div class="tap-stage" aria-hidden="true">
@@ -844,6 +876,9 @@
     </div>
   </div>
 
+  <div class="truth-strip" aria-label="What the Bench does not need">
+    <span>No battery</span><i>&middot;</i><span>No charging</span><i>&middot;</i><span>No Bluetooth</span><i>&middot;</i><span>Nothing to pair</span><i>&middot;</i><span>Works with iPhone</span>
+  </div>
 
   <figure class="wide-shot">
     <img src="assets/bench-wide.webp" alt="The matte black Bench card beside an iPhone mid-session, its screen showing You're Benched and the session timer" loading="lazy" decoding="async">
@@ -918,7 +953,18 @@
     <p class="how-note">Schedules start and lift themselves. A session started in the app ends in the app. A session started at the card ends at the card.</p>
   </section>
 
-
+  <!-- ============ THE TAP, ON FILM ============ -->
+  <section aria-labelledby="tapfilm-h">
+    <p class="eyebrow">See it</p>
+    <h2 id="tapfilm-h">The tap is the whole thing.</h2>
+    <p class="section-lede">The card lives in the drawer. The phone comes to it, once to start, once to end. Ten seconds, no instructions needed after that.</p>
+    <figure class="tap-video">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/tap-loop-poster.jpg" aria-label="A phone is tapped to the Bench card in a desk drawer, and the session starts">
+        <source src="assets/tap-loop.mp4" type="video/mp4">
+      </video>
+      <figcaption>Tap to start. Tap to end.</figcaption>
+    </figure>
+  </section>
 
   <!-- ============ BEFORE / AFTER ============ -->
   <section aria-labelledby="ba-h">
@@ -978,6 +1024,24 @@
     </div>
   </section>
 
+  <!-- ============ YOUR LIFE, TICKING (the life timer, in the flow) ============ -->
+  <section aria-labelledby="age-h">
+    <p class="eyebrow">Your life, ticking</p>
+    <h2 id="age-h">How old are you, exactly?</h2>
+    <p class="section-lede">Not your age in years. Your age to ten decimal places, moving. This is the clock the phone years come out of.</p>
+    <div class="agebox" style="margin-top:0">
+      <div class="age-row">
+        <label for="age2-birth">Your birth date</label>
+        <input type="date" id="age2-birth" autocomplete="bday">
+        <p class="age-hint" id="age2-hint">Showing an example, January 1, 2000. Enter yours and the number is yours, live.</p>
+      </div>
+      <p class="age-display">Your exact age
+        <span class="age-num" id="age2-num">0.0000000000</span>
+      </p>
+      <p class="age-pivot" id="age2-weeks">That is week 0 of about 4,160.</p>
+      <p class="age-pivot" id="age2-share" hidden>At 6 hours a day, about <strong>0.0 years</strong> of that goes to a phone.</p>
+    </div>
+  </section>
 
   <!-- ============ THE LINE ============ -->
   <section aria-label="The Benched line" style="padding:72px 24px 8px;text-align:center">
@@ -987,13 +1051,24 @@
   <section id="free-bench" aria-labelledby="free-h" style="padding:64px 24px 8px">
     <div style="max-width:560px;margin:0 auto;text-align:center">
       <h2 id="free-h" style="font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 14px">Request a free Bench</h2>
-      <p style="margin:0 0 26px;color:#5E5B55;font-size:17px;line-height:1.5">We are giving free Benches to early users while the first batch lasts. Every card is numbered. Tell us where to send yours.</p>
+      <div class="stat-chips" aria-label="The numbers">
+        <span><b>144</b>checks a day</span>
+        <span><b>89%</b>check within 10 minutes of waking</span>
+        <span><b>6 hrs</b>a day goes to a phone</span>
+      </div>
+      <p style="margin:0 0 26px;color:#5E5B55;font-size:17px;line-height:1.5">We are giving free Benches to early users while the first batch lasts. Every card is numbered. This form is the only way to get one. Tell us where to send yours.</p>
       <form class="freeform" id="free-form" novalidate style="text-align:left">
-        <input type="text" id="free-name" placeholder="Your name" autocomplete="name" aria-label="Your name" required>
-        <input type="email" id="free-email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
-        <input type="text" id="free-ig" placeholder="Instagram handle (optional)" aria-label="Instagram handle">
-        <textarea id="free-address" rows="3" placeholder="Mailing address" aria-label="Mailing address" required></textarea>
-        <button type="submit">Request my free Bench</button>
+        <div class="fstep" id="free-step-1">
+          <input type="text" id="free-name" placeholder="Your name" autocomplete="name" aria-label="Your name" required>
+          <input type="email" id="free-email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
+          <button type="button" id="free-continue">Continue</button>
+        </div>
+        <div class="fstep" id="free-step-2" hidden>
+          <input type="text" id="free-ig" placeholder="Instagram handle (optional)" aria-label="Instagram handle">
+          <textarea id="free-address" rows="3" placeholder="Mailing address" aria-label="Mailing address" required></textarea>
+          <button type="submit">Request my free Bench</button>
+          <button type="button" class="form-back" id="free-back">Back</button>
+        </div>
       </form>
       <div class="capture-done" id="free-done" hidden>
         <strong>Request in.</strong> If yours is picked from the first batch, we will email you before it ships.
@@ -1001,6 +1076,15 @@
       <p class="capture-note" id="free-note">US addresses to start. Requests close when the first batch is gone.</p>
     </div>
   </section>
+
+  <!-- ============ INSTAGRAM ============ -->
+  <section class="ig-band" aria-labelledby="ig-h">
+    <p class="eyebrow">Follow along</p>
+    <h2 id="ig-h" class="sr-only" style="position:absolute;left:-9999px">Benched on Instagram</h2>
+    <a class="ig-handle" href="https://www.instagram.com/phonebench">@phonebench</a>
+    <p>The kept hours, the cards going out, and a free Bench offer most weeks. DM us for a Bench.</p>
+  </section>
+
   <!-- ============ FAQ ============ -->
   <section id="faq" aria-labelledby="faq-h">
     <div class="faq-head">
@@ -1008,52 +1092,36 @@
     </div>
     <div class="faq-list">
       <details class="faq">
+        <summary>What does the Bench cost?</summary>
+        <p>The Bench is $49, once. No subscription, nothing recurring. While the first batch lasts, early users can also request one free by email. Every card is numbered.</p>
+      </details>
+      <details class="faq">
         <summary>How is Benched different from Apple&rsquo;s Screen Time?</summary>
         <p>Screen Time limits are easy to bypass: tap &lsquo;skip&rsquo; and you&rsquo;re back in. Benched creates physical separation. Ending a session takes a tap on the card, which reinforces intention and keeps temptation out of reach.</p>
       </details>
       <details class="faq">
-        <summary>Can&rsquo;t I just delete the app or find a workaround?</summary>
-        <p>We won&rsquo;t pretend otherwise: the emergency outs are real, and they&rsquo;re deliberate. Unbench yourself and it costs one of your Bench&rsquo;s five passes and cracks the glass. Emergency unbench in Settings works five times, no crack. The point was never to trap you. It&rsquo;s to make the honest path, one tap on the card, the easiest one.</p>
-      </details>
-      <details class="faq">
-        <summary>Does Benched ship internationally?</summary>
-        <p>Not yet. Benched ships in the United States to start. Join the list and we&rsquo;ll write when your country opens.</p>
-      </details>
-      <details class="faq">
         <summary>Is my phone compatible with Benched?</summary>
-        <p>Benched works with iPhones running iOS 17 or later. The card has no battery, no charging, and nothing to pair over Bluetooth.</p>
-      </details>
-      <details class="faq">
-        <summary>Is Benched available on Android?</summary>
-        <p>Not yet. iPhone first. Join the list and you&rsquo;ll hear when Android opens.</p>
-      </details>
-      <details class="faq">
-        <summary>Is the Bench HSA/FSA eligible?</summary>
-        <p>Not at launch. The Bench is $49, once. No subscription, nothing recurring to claim.</p>
+        <p>Benched works with iPhones running iOS 17 or later. The card has no battery, no charging, and nothing to pair over Bluetooth. Android is not supported yet.</p>
       </details>
       <details class="faq">
         <summary>What can I block with Benched?</summary>
-        <p>Any apps you pick, grouped into modes: Everything, Social, My worst few (your five, chosen by you), and Driving. Phone, Messages, Maps, Wallet, Camera, banking and health apps always stay open, in every mode.</p>
+        <p>Any apps you pick, grouped into modes you set up once: Social apps, Everything distracting, Almost everything, your worst few, or your own mix. Phone, Maps, Wallet, Camera, banking and health apps always stay open, in every mode.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I end a session without the card?</summary>
+        <p>Tap any Bench you own: Benches are interchangeable, and any one of them ends any session. A session you started in the app can also be ended in the app, free, any time. If you have no card with you at all, emergency unbench brings everything back instantly. It works five times per Bench. After the fifth, that Bench is expired for you and never works for you again, so it stays a last resort, not a habit. It still works for anyone else.</p>
       </details>
       <details class="faq">
         <summary>What happens if I lose my Bench?</summary>
-        <p>Accidents happen, so the app includes five emergency unbenches that bring everything back. Then write to replacements@thephonebench.com: one email and we send a fresh Bench. Every Bench also carries five passes, so a cracked glass is never the end of it.</p>
+        <p>Write to replacements@thephonebench.com and we will send a fresh Bench. A replacement starts with its own five emergency unbenches.</p>
+      </details>
+      <details class="faq">
+        <summary>Does Benched ship internationally?</summary>
+        <p>Not yet. Benched ships in the United States to start. Request one by email and we will write when your country opens.</p>
       </details>
       <details class="faq">
         <summary>How do I set up Benched with my iPhone?</summary>
-        <p>1. Download Benched from the App Store. 2. Tap your Bench to your phone to pair it. 3. Allow Screen Time access, pick your first mode, and tap to start. Stuck anywhere? support@thephonebench.com, and a person replies.</p>
-      </details>
-      <details class="faq">
-        <summary>How do I Bench my phone without the card?</summary>
-        <p>Press &lsquo;Bench now&rsquo; in the app, or let a schedule start it for you. Starting is free, from anywhere. Ending still takes a tap on a Bench: flexible to start, strict to stop.</p>
-      </details>
-      <details class="faq">
-        <summary>Where can I get support for using my Bench?</summary>
-        <p>Write to support@thephonebench.com. A person replies, usually within a day.</p>
-      </details>
-      <details class="faq">
-        <summary>How can I request more emergency unbenches?</summary>
-        <p>Write to support@thephonebench.com and we&rsquo;ll sort it out. The five included are counted per Bench, and a replacement Bench starts fresh.</p>
+        <p>1. Download Benched from the App Store. 2. Tap your Bench to your phone to pair it. 3. Allow Screen Time access, pick your first mode, and tap to start. Stuck anywhere? Write to support@thephonebench.com, and a person replies.</p>
       </details>
     </div>
   </section>
@@ -1064,7 +1132,7 @@
       <div class="footer-brand-block">
         <a class="wordmark" href="/">Benched<span>.</span></a>
         <p class="footer-tag">Make your smartphone dumb when you need it to be.</p>
-        <span class="soon">Pre-launch · Invite only</span>
+        <span class="soon">Now on the App Store · Card by request</span>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -1095,9 +1163,10 @@
 
 </div>
 
-<!-- Sticky mobile download bar: mobile only, follows the scroll -->
+<!-- Sticky mobile bar: mobile only, follows the scroll. It carries
+     the one conversion the site asks for: request a card by email. -->
 <div class="sticky-dl">
-  <a href="https://apps.apple.com/us/app/id6839859469">Download on the App Store</a>
+  <a href="/#free-bench">Request a free Bench</a>
 </div>
 
 <script>
@@ -1158,71 +1227,81 @@
     ba.addEventListener("pointercancel", function(){ baDrag = false; });
   }
 
-  /* ---- Email capture: REAL insert (Benched Supabase waitlist) ----
-     POSTs the email to the waitlist table with the public anon key.
-     RLS on the table is INSERT-only for anon: the key can add an
-     email and can never read the list back. Success UI shows ONLY on
-     a confirmed insert (HTTP 201); any failure shows an honest error
-     and leaves the form usable. If the endpoint is not configured,
-     the form says so and offers the info@ mailbox instead of faking
-     a save. */
+  /* ---- The one request funnel ----
+     The hero form collects the email only and hands off to the
+     request form (#free-bench): it prefills the email there and
+     scrolls down. The request form is the single insert into the
+     Benched Supabase project's waitlist table (anon key,
+     INSERT-only RLS: the key can add a row and can never read the
+     list back). Success UI shows ONLY on a confirmed insert
+     (HTTP 201); any failure shows an honest error and leaves the
+     form usable. */
   var WAITLIST_URL = "https://yzwvoxpypqjmkprcmktg.supabase.co/rest/v1/waitlist";
   var WAITLIST_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6d3ZveHB5cHFqbWtwcmNta3RnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODg5MDcsImV4cCI6MjExMTQ2NDkwN30.mnZGeMP6R0GCQRonkGdTU38QxFqpiCnnVB_KssdlNjw";
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var form = document.getElementById("waitlist");
-  var done = document.getElementById("capture-done");
   var note = document.getElementById("capture-note");
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     var email = document.getElementById("waitlist-email").value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    if (!EMAIL_RE.test(email)){
       document.getElementById("waitlist-email").focus();
       note.textContent = "That email does not look complete. Check it and try again.";
       return;
     }
-    if (!WAITLIST_URL || !WAITLIST_ANON_KEY){
-      note.textContent = "Signups are briefly unavailable. Email info@thephonebench.com and we will add you by hand.";
-      return;
-    }
-    var btn = form.querySelector("button");
-    btn.disabled = true;
-    btn.textContent = "Joining\u2026";
-    fetch(WAITLIST_URL, {
-      method: "POST",
-      headers: {
-        "apikey": WAITLIST_ANON_KEY,
-        "Authorization": "Bearer " + WAITLIST_ANON_KEY,
-        "Content-Type": "application/json",
-        "Prefer": "return=minimal"
-      },
-      body: JSON.stringify({ email: email, source: "thephonebench.com" })
-    }).then(function(resp){
-      if (resp.status !== 201){ throw new Error("waitlist insert: HTTP " + resp.status); }
-      form.hidden = true;
-      note.hidden = true;
-      done.hidden = false;
-    }).catch(function(){
-      btn.disabled = false;
-      btn.textContent = "Get on the list";
-      note.textContent = "That did not go through. Check your connection and try again, or email info@thephonebench.com.";
-    });
+    var freeEmail = document.getElementById("free-email");
+    if (freeEmail) freeEmail.value = email;
+    var freeNote = document.getElementById("free-note");
+    if (freeNote) freeNote.textContent = "Email saved. Add your name, then your address on the next step, and your request is in.";
+    var freeSection = document.getElementById("free-bench");
+    if (freeSection) freeSection.scrollIntoView({ behavior: "smooth" });
+    var nameField = document.getElementById("free-name");
+    if (nameField) setTimeout(function(){ nameField.focus({ preventScroll: true }); }, 700);
   });
 
   var freeForm = document.getElementById("free-form");
   if (freeForm){
     var freeDone = document.getElementById("free-done");
     var freeNote = document.getElementById("free-note");
+    var step1 = document.getElementById("free-step-1");
+    var step2 = document.getElementById("free-step-2");
+    document.getElementById("free-continue").addEventListener("click", function(){
+      var name = document.getElementById("free-name").value.trim();
+      var femail = document.getElementById("free-email").value.trim();
+      if (!name){
+        freeNote.textContent = "Add your name so we know whose Bench it is.";
+        document.getElementById("free-name").focus();
+        return;
+      }
+      if (!EMAIL_RE.test(femail)){
+        freeNote.textContent = "That email does not look complete. Check it and try again.";
+        document.getElementById("free-email").focus();
+        return;
+      }
+      step1.hidden = true;
+      step2.hidden = false;
+      freeNote.textContent = "Last step: where should we send it?";
+      document.getElementById("free-address").focus();
+    });
+    document.getElementById("free-back").addEventListener("click", function(){
+      step2.hidden = true;
+      step1.hidden = false;
+    });
     freeForm.addEventListener("submit", function(ev){
       ev.preventDefault();
       var name = document.getElementById("free-name").value.trim();
       var femail = document.getElementById("free-email").value.trim();
       var ig = document.getElementById("free-ig").value.trim();
       var address = document.getElementById("free-address").value.trim();
-      if (!name || !address){
-        freeNote.textContent = "Add your name and mailing address so we know where to send it.";
+      if (!name || !EMAIL_RE.test(femail)){
+        step2.hidden = true;
+        step1.hidden = false;
+        freeNote.textContent = "Check your name and email, then continue.";
         return;
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(femail)){
-        freeNote.textContent = "That email does not look complete. Check it and try again.";
+      if (!address){
+        freeNote.textContent = "Add your mailing address so we know where to send it.";
+        document.getElementById("free-address").focus();
         return;
       }
       var fbtn = freeForm.querySelector("button");
@@ -1264,40 +1343,19 @@
   })();
 </script>
 
-<!-- Life timer widget: pill opens a panel with your exact age, ticking live. -->
-<div class="lt-widget" id="lt-widget">
-  <div class="lt-panel" id="lt-panel" hidden>
-    <div class="lt-panel-head">
-      <div class="lt-panel-title">How old are you, exactly?</div>
-      <button class="lt-close" id="lt-close" type="button" aria-label="Close">&times;</button>
-    </div>
-    <label class="lt-label" for="lt-birth">Your birth date</label>
-    <input type="date" id="lt-birth" autocomplete="bday">
-    <p class="lt-hint" id="lt-hint">Showing an example, January 1, 2000. Enter yours and the number is yours, live.</p>
-    <p class="lt-age-label">Your exact age</p>
-    <p class="lt-age"><span id="lt-age-num">0.0000000000</span> <span class="lt-age-unit">years old</span></p>
-    <p class="lt-weeks" id="lt-weeks"></p>
-    <p class="lt-share" id="lt-share" hidden></p>
-  </div>
-  <button class="lt-pill" id="lt-pill" type="button">
-    <span>Your life, ticking</span><span class="lt-cta">See it</span>
-  </button>
-</div>
+<!-- Life timer, in the flow: exact age ticking in the section above.
+     Shares the saved birth date (localStorage "benched-birth") with
+     nothing else now; the floating pill was retired Dec 9, 2026. -->
 <script>
   (function(){
     var MS_YEAR = 365.2425 * 24 * 60 * 60 * 1000;
     var MS_WEEK = 7 * 24 * 60 * 60 * 1000;
-    var widget = document.getElementById("lt-widget");
-    var pill = document.getElementById("lt-pill");
-    var panel = document.getElementById("lt-panel");
-    var closeBtn = document.getElementById("lt-close");
-    var input = document.getElementById("lt-birth");
-    var hint = document.getElementById("lt-hint");
-    var ageNum = document.getElementById("lt-age-num");
-    var weeksEl = document.getElementById("lt-weeks");
-    var shareEl = document.getElementById("lt-share");
-    if (!widget || !pill || !panel || !input) return;
-
+    var input = document.getElementById("age2-birth");
+    var hint = document.getElementById("age2-hint");
+    var ageNum = document.getElementById("age2-num");
+    var weeksEl = document.getElementById("age2-weeks");
+    var shareEl = document.getElementById("age2-share");
+    if (!input || !ageNum) return;
     var birth = new Date(2000, 0, 1);
     var realDate = false;
     try {
@@ -1313,7 +1371,6 @@
         }
       }
     } catch (e) {}
-
     function render(){
       var age = (Date.now() - birth.getTime()) / MS_YEAR;
       if (age < 0) age = 0;
@@ -1321,23 +1378,12 @@
       var weeks = Math.floor((Date.now() - birth.getTime()) / MS_WEEK);
       weeksEl.textContent = "That is week " + weeks.toLocaleString("en-US") + " of about 4,160.";
       if (realDate) {
-        shareEl.textContent = "At 6 hours a day, about " + (age * 0.25).toFixed(1) + " of those years go to a phone.";
+        shareEl.innerHTML = "At 6 hours a day, about <strong>" + (age * 0.25).toFixed(1) + " years</strong> of that goes to a phone.";
       }
     }
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      render();
-      setInterval(render, 1000);
-    } else {
-      (function tick(){ render(); requestAnimationFrame(tick); })();
-    }
-
-    pill.addEventListener("click", function(){
-      panel.hidden = !panel.hidden;
-      if (!panel.hidden && !realDate) input.focus();
-    });
-    closeBtn.addEventListener("click", function(){ panel.hidden = true; });
-
+    if (reduceMotion) { render(); setInterval(render, 1000); }
+    else { (function tick(){ render(); requestAnimationFrame(tick); })(); }
     input.addEventListener("change", function(){
       var v = input.value;
       if (!v) return;
@@ -1353,20 +1399,6 @@
       try { localStorage.setItem("benched-birth", v); } catch (e) {}
       render();
     });
-
-    /* Fade the pill out when the free Bench form or the footer reaches its corner. */
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if (e.isIntersecting) widget.classList.add("is-clear");
-          else widget.classList.remove("is-clear");
-        });
-      }, { threshold: 0.12 });
-      var formSection = document.getElementById("free-bench");
-      if (formSection) io.observe(formSection);
-      var footer = document.querySelector("footer");
-      if (footer) io.observe(footer);
-    }
   })();
 </script>
 </body>

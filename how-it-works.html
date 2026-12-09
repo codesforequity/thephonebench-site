@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benched: Focus — How it works</title>
+<title>How it works | Benched</title>
 <meta name="description" content="How Benched works: tap the Bench to start, stay Benched, tap to end. Modes, schedules, and getting out early.">
 <style>
   :root{
@@ -93,7 +93,7 @@
   .math-num{font-family:var(--serif);font-size:46px;line-height:1.05;font-weight:400;letter-spacing:-0.01em}
   .math-num.clay{color:var(--clay)}
   .math-label{font-size:15px;color:var(--ink-2);margin-top:8px}
-  /* life in weeks — coded canvas grid: 80 rows x 52 weeks = 4,160 squares.
+  /* life in weeks: coded canvas grid: 80 rows x 52 weeks = 4,160 squares.
      The last 1,040 (a full quarter) are clay: the phone's share. Weeks
      already lived fill in ink once a birth date is entered.
      Shrunk Nov 27 ("way too big"): the field sits in a centered
@@ -125,7 +125,7 @@
   .age-pivot{font-size:15.5px;color:var(--ink-2);margin-top:16px;max-width:38em}
   .age-pivot strong{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--clay)}
 
-  /* screen time strip — coded UI, styled after a real iOS Screen Time report.
+  /* screen time strip: coded UI, styled after a real iOS Screen Time report.
      STRICT side-by-side at every width: two compressed columns
      on mobile, never stacked. The delta sits above the pair. */
   .st-delta{
@@ -170,7 +170,7 @@
   .st-caption{font-size:15px;color:var(--ink-2);max-width:38em}
   .st-caption em{font-family:var(--serif)}
 
-  /* how it works — user-driven slide-through (Brick-style): swipe, arrows, dots. Never autoplays. */
+  /* how it works: user-driven slide-through (Brick-style): swipe, arrows, dots. Never autoplays. */
   .slider-track{
     display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
     padding:4px 4px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
@@ -254,7 +254,7 @@
   .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);transition:background 200ms ease}
   .dot.is-on::after{background:var(--sage)}
 
-  /* stats — Brick-format proof cards: big numbers, frosted over a photo */
+  /* stats: Brick-format proof cards: big numbers, frosted over a photo */
   section.stats{border-top:none;padding-top:8px}
   .stats-panel{
     background:#2E3B33;
@@ -291,7 +291,7 @@
 
   /* ---------- life-timer widget: small persistent pill, bottom-right.
      The life timer's front door. Shares ONE birth date with the Math
-     counter (setBirth) — no duplicated state. The pill fades out when
+     counter (setBirth): no duplicated state. The pill fades out when
      the waitlist form or the How It Works controls reach its corner,
      so it never covers the CTA, the email field, or the slider UI. */
   .weeks{scroll-margin-top:20px}
@@ -343,7 +343,7 @@
   .lt-see:hover{text-decoration:underline}
 
 
-  /* ---------- hero tap animation — coded, Brick-style: the card on the
+  /* ---------- hero tap animation: coded, Brick-style: the card on the
      wall, the phone below it. Loop: chaos screen, phone rises, tap,
      ripple, the Mirror. All type is code-set. ---------- */
   .tap-stage{
@@ -420,7 +420,7 @@
     .scr-chaos{opacity:0}.scr-mirror{opacity:1}.tap-ripple{display:none}
   }
 
-  /* ---------- moments — Brick-style cards: photo, frosted mode pill,
+  /* ---------- moments: Brick-style cards: photo, frosted mode pill,
      sage check badge, caption below ---------- */
   .moments-head{text-align:center;max-width:640px;margin:0 auto 36px}
   .moments-head .section-lede{margin:0 auto}
@@ -448,7 +448,7 @@
   }
   .moment figcaption{font-size:16.5px;color:var(--ink);margin-top:16px;line-height:1.5;max-width:24em}
 
-  /* ---------- FAQs — Brick-style white accordion rows ---------- */
+  /* ---------- FAQs: Brick-style white accordion rows ---------- */
   .faq-head{text-align:center;margin-bottom:36px}
   .faq-head h2{font-size:42px}
   .faq-list{display:grid;gap:14px;max-width:880px;margin:0 auto}
@@ -551,7 +551,7 @@
     .safety{grid-template-columns:1fr}
     .capture{flex-direction:column}
     .capture button{width:100%}
-    /* Screen Time pair: still side-by-side — compressed columns, shrunk
+    /* Screen Time pair: still side-by-side: compressed columns, shrunk
        bars/labels, nothing below the 12px type floor */
     .st-strip{gap:10px}
     .st-card{padding:14px 12px 12px;border-radius:18px}
@@ -581,14 +581,14 @@
     <nav class="site-nav">
       <a href="/how-it-works.html" aria-current="page">How it works</a>
       <a href="/#our-story">Our story</a>
-      <a class="header-cta" href="/#waitlist">Join the beta list</a>
+      <a class="header-cta" href="/#free-bench">Request a free Bench</a>
     </nav>
   </header>
 
   <div class="hero" style="display:block;padding-bottom:8px">
     <p class="eyebrow">How it works</p>
     <h1>One tap out.<br>One tap back.</h1>
-    <p class="sub">The Bench is a matte black card, the size of a credit card, that lives where your phone should not: the fridge, the desk, the front door. The app does the blocking. The Bench makes it physical.</p>
+    <p class="sub">The Bench is a matte black card, the size of a credit card. It lives in a desk drawer, a wallet, a nightstand drawer, or a small tray by the front door. The app does the blocking. The Bench makes it physical.</p>
   </div>
 
   <section style="border-top:none;padding-top:24px">
@@ -610,41 +610,41 @@
     <div class="hiw-grid">
       <div class="step">
         <p class="step-num">Step one</p>
-        <h3>Tap to start</h3>
-        <p>Start a session from anywhere. The apps you picked go quiet behind the Mirror, a calm shield that shows your note to yourself, your streak, and nothing else.</p>
+        <h3>Pick what sits out</h3>
+        <p>Choose the apps that run your day: Instagram, TikTok, the news, whatever pulls you back in. Phone, maps, wallet, camera, banking and health stay open.</p>
       </div>
       <div class="step">
         <p class="step-num">Step two</p>
-        <h3>Stay Benched</h3>
-        <p>Your phone is a phone again: calls, maps, camera, the things you actually need. The rest waits. The hours you keep are counted in hours and days, not points.</p>
+        <h3>Tap to start</h3>
+        <p>Tap your phone to the card. The session starts, and the card goes back in its drawer. Your picked apps sit out behind a calm shield that shows your timer and nothing else.</p>
       </div>
       <div class="step">
         <p class="step-num">Step three</p>
         <h3>Tap to end</h3>
-        <p>Sessions end at a Bench, and only at a Bench. Walk to it, tap, and everything comes back. That walk is the whole point.</p>
+        <p>A session started at the card ends at the card. Walk to it, tap, and everything comes back. That walk is the whole point. No timer to beat, no session ceiling ticking over you.</p>
       </div>
     </div>
   </section>
 
   <section aria-labelledby="modes-h">
     <h2 id="modes-h">What do you bench?</h2>
-    <p class="section-lede">Four modes. Change the mode, the apps, or the schedule anytime. Nothing here is permanent.</p>
+    <p class="section-lede">Modes are sets of apps you name. Start from a ready-made set, then make it yours. Change the mode, the apps, or the schedule anytime. Nothing here is permanent.</p>
     <div class="hiw-modes">
       <div class="hiw-card">
-        <h3>Everything</h3>
-        <p><strong>Sits out:</strong> all apps and categories. The full quiet.</p>
-      </div>
-      <div class="hiw-card">
-        <h3>Social</h3>
+        <h3>Social apps</h3>
         <p><strong>Sits out:</strong> Instagram, TikTok, X, YouTube, Facebook, Reddit, Snapchat.</p>
       </div>
       <div class="hiw-card">
-        <h3>My worst few</h3>
-        <p><strong>Sits out:</strong> the five apps you pick. You know the ones.</p>
+        <h3>Everything distracting</h3>
+        <p><strong>Sits out:</strong> social, video, news, games, shopping. The broad sweep.</p>
       </div>
       <div class="hiw-card">
-        <h3>Driving</h3>
-        <p><strong>Sits out:</strong> Messages, chat apps, social. Maps, Music, and Phone stay open.</p>
+        <h3>Almost everything</h3>
+        <p><strong>Sits out:</strong> every app except calls, maps, wallet, camera and your bank. The extreme one.</p>
+      </div>
+      <div class="hiw-card">
+        <h3>My worst few</h3>
+        <p><strong>Sits out:</strong> the few apps you pick. You know the ones.</p>
       </div>
     </div>
     <p class="always-open"><strong>Always open in every mode:</strong> Phone · Maps · Wallet · Camera · Banking · Health</p>
@@ -659,8 +659,8 @@
         <p>Arm a session for the same hours every day: work, dinner, the last hour before bed. It starts itself and lifts itself. No tap needed either way.</p>
       </div>
       <div class="hiw-card">
-        <h3>Start from anywhere</h3>
-        <p>Out of the house and want in? Start a session from the app wherever you are. Ending still takes the walk to a Bench. Starting is easy on purpose; ending is the commitment.</p>
+        <h3>Start in the app</h3>
+        <p>Out of the house and want in? Start a session from the app wherever you are. A session started in the app can be ended in the app. A session started at the card ends at the card.</p>
       </div>
     </div>
   </section>
@@ -670,25 +670,25 @@
     <p class="section-lede">It is your phone. A session is a decision, not a sentence.</p>
     <div class="ways-out">
       <div class="hiw-card">
-        <h3>Unbench yourself</h3>
-        <p>Hold to unbench: a slow, deliberate exit that costs the Bench a crack. Five cracks retire a Bench, so the exit is there when you need it and heavy when you do not.</p>
+        <h3>Tap any Bench</h3>
+        <p>Benches are interchangeable. Any Bench you own ends any session, free, and it never costs you anything. This is the normal way out.</p>
       </div>
       <div class="hiw-card">
-        <h3>Emergency exits</h3>
-        <p>Five instant unbenches, built in, no questions and no crack. When they run out, they come back on request.</p>
+        <h3>Hold to unbench</h3>
+        <p>A session you started in the app ends in the app: press and hold for three seconds. Free, any time, as often as you like.</p>
       </div>
       <div class="hiw-card">
-        <h3>The ceiling</h3>
-        <p>No session runs longer than 12 hours. The block lifts itself at the ceiling, even if the app never opens. And deleting the app ends everything, always.</p>
+        <h3>Emergency unbench</h3>
+        <p>No card anywhere near you? Emergency unbench brings everything back instantly. It works five times per Bench. After the fifth, that Bench is expired for you and never works for you again, so it stays a last resort. It still works for anyone else, and a replacement Bench starts fresh.</p>
       </div>
     </div>
   </section>
 
   <section style="border-top:none">
     <div class="cta-band">
-      <h2>Try it in the beta.</h2>
-      <p>Benched is in pre-launch. Invites go to the beta list first, and the first Benches are $49.</p>
-      <a href="/#waitlist">Join the beta list</a>
+      <h2>Get Benched.</h2>
+      <p>The app is free on the App Store. The card is $49, once, and the only way to get one is to request it by email.</p>
+      <a href="/#free-bench">Request a free Bench</a>
     </div>
   </section>
 
@@ -697,14 +697,14 @@
       <div class="footer-brand-block">
         <a class="wordmark" href="/">Benched<span>.</span></a>
         <p class="footer-tag">Make your smartphone dumb when you need it to be.</p>
-        <span class="soon">Pre-launch · Invite only</span>
+        <span class="soon">Now on the App Store · Card by request</span>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
           <h4>Product</h4>
           <a href="/how-it-works.html">How it works</a>
           <a href="/#faq">FAQs</a>
-          <a href="/#waitlist">Join the beta list</a>
+          <a href="/#free-bench">Request a free Bench</a>
         </div>
         <div class="footer-col">
           <h4>Company</h4>
