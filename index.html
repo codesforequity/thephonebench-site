@@ -405,6 +405,7 @@
     font-size:15.5px;font-weight:600;color:var(--sage);text-decoration:none;
   }
   .lt-see:hover{text-decoration:underline}
+  @media (max-width:860px){ .lt-widget{bottom:92px} }
 
 
   /* ---------- hero tap animation — coded, Brick-style: the card on the
@@ -1260,6 +1261,112 @@
       entries.forEach(function(e){ if (e.isIntersecting) { strip.classList.add("in"); io.disconnect(); } });
     }, { threshold: 0.35 });
     io.observe(strip);
+  })();
+</script>
+
+<!-- Life timer widget: pill opens a panel with your exact age, ticking live. -->
+<div class="lt-widget" id="lt-widget">
+  <div class="lt-panel" id="lt-panel" hidden>
+    <div class="lt-panel-head">
+      <div class="lt-panel-title">How old are you, exactly?</div>
+      <button class="lt-close" id="lt-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <label class="lt-label" for="lt-birth">Your birth date</label>
+    <input type="date" id="lt-birth" autocomplete="bday">
+    <p class="lt-hint" id="lt-hint">Showing an example, January 1, 2000. Enter yours and the number is yours, live.</p>
+    <p class="lt-age-label">Your exact age</p>
+    <p class="lt-age"><span id="lt-age-num">0.0000000000</span> <span class="lt-age-unit">years old</span></p>
+    <p class="lt-weeks" id="lt-weeks"></p>
+    <p class="lt-share" id="lt-share" hidden></p>
+  </div>
+  <button class="lt-pill" id="lt-pill" type="button">
+    <span>Your life, ticking</span><span class="lt-cta">See it</span>
+  </button>
+</div>
+<script>
+  (function(){
+    var MS_YEAR = 365.2425 * 24 * 60 * 60 * 1000;
+    var MS_WEEK = 7 * 24 * 60 * 60 * 1000;
+    var widget = document.getElementById("lt-widget");
+    var pill = document.getElementById("lt-pill");
+    var panel = document.getElementById("lt-panel");
+    var closeBtn = document.getElementById("lt-close");
+    var input = document.getElementById("lt-birth");
+    var hint = document.getElementById("lt-hint");
+    var ageNum = document.getElementById("lt-age-num");
+    var weeksEl = document.getElementById("lt-weeks");
+    var shareEl = document.getElementById("lt-share");
+    if (!widget || !pill || !panel || !input) return;
+
+    var birth = new Date(2000, 0, 1);
+    var realDate = false;
+    try {
+      var saved = localStorage.getItem("benched-birth");
+      if (saved) {
+        var p = saved.split("-");
+        var d = new Date(+p[0], +p[1] - 1, +p[2]);
+        if (!isNaN(d.getTime()) && d.getTime() <= Date.now()) {
+          birth = d; realDate = true;
+          input.value = saved;
+          hint.textContent = "Your own number, live.";
+          shareEl.hidden = false;
+        }
+      }
+    } catch (e) {}
+
+    function render(){
+      var age = (Date.now() - birth.getTime()) / MS_YEAR;
+      if (age < 0) age = 0;
+      ageNum.textContent = age.toFixed(10);
+      var weeks = Math.floor((Date.now() - birth.getTime()) / MS_WEEK);
+      weeksEl.textContent = "That is week " + weeks.toLocaleString("en-US") + " of about 4,160.";
+      if (realDate) {
+        shareEl.textContent = "At 6 hours a day, about " + (age * 0.25).toFixed(1) + " of those years go to a phone.";
+      }
+    }
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      render();
+      setInterval(render, 1000);
+    } else {
+      (function tick(){ render(); requestAnimationFrame(tick); })();
+    }
+
+    pill.addEventListener("click", function(){
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden && !realDate) input.focus();
+    });
+    closeBtn.addEventListener("click", function(){ panel.hidden = true; });
+
+    input.addEventListener("change", function(){
+      var v = input.value;
+      if (!v) return;
+      var parts = v.split("-");
+      var d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+      if (isNaN(d.getTime()) || d.getTime() > Date.now()) {
+        hint.textContent = "That date does not work. Try your birth date.";
+        return;
+      }
+      birth = d; realDate = true;
+      hint.textContent = "Your own number, live.";
+      shareEl.hidden = false;
+      try { localStorage.setItem("benched-birth", v); } catch (e) {}
+      render();
+    });
+
+    /* Fade the pill out when the free Bench form or the footer reaches its corner. */
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting) widget.classList.add("is-clear");
+          else widget.classList.remove("is-clear");
+        });
+      }, { threshold: 0.12 });
+      var formSection = document.getElementById("free-bench");
+      if (formSection) io.observe(formSection);
+      var footer = document.querySelector("footer");
+      if (footer) io.observe(footer);
+    }
   })();
 </script>
 </body>
