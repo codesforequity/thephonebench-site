@@ -70,7 +70,11 @@ border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:12px;
 align-items:center;justify-content:center;backdrop-filter:blur(8px);z-index:10}
 .sticky span{font-size:15px;font-weight:600}
 .sticky a{min-height:48px;display:inline-flex;align-items:center;background:var(--sage);color:#fff;font-weight:600;text-decoration:none;
-border-radius:999px;padding:11px 22px;font-size:15px;white-space:nowrap}
+border-radius:999px;padding:11px 22px;font-size:15px;white-space:nowrap;
+animation:benchpop 2.2s ease-in-out infinite;transform-origin:center}
+@keyframes benchpop{0%,100%{transform:scale(1)}8%{transform:scale(1.06) rotate(-1deg)}
+16%{transform:scale(1.02) rotate(1deg)}24%{transform:scale(1.07)}32%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.sticky a{animation:none}}
 @media(max-width:560px){.sticky span{display:none}.sticky a{flex:1;text-align:center}}
 .card{display:block;text-decoration:none;color:var(--ink);background:var(--raised);
 border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:26px}
@@ -131,6 +135,6 @@ border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:26
 <footer>Benched. Make your smartphone dumb when you need it to be.<br>
 <a href="https://thephonebench.com/">thephonebench.com</a> &middot; <a href="https://www.instagram.com/phonebench/">@phonebench</a></footer>
 <div class="sticky"><span>Free Bench, in exchange for honest feedback.</span>
-<a href="https://www.instagram.com/phonebench/">DM @phonebench</a></div>
+<a href="https://www.instagram.com/phonebench/">DM @phonebench for a FREE Bench</a></div>
 </body>
 </html>
